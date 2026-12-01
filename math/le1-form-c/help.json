@@ -1,0 +1,447 @@
+{
+  "entries": {
+    "I-1": {
+      "lesson": "LE 1.1",
+      "tag": "Lesson 1.1 · Ex. 1",
+      "skill": "Order of operations",
+      "hints": [
+        "Order of operations: Parentheses, Exponents, then Multiply and Divide left to right, then Add and Subtract left to right. Start inside the parentheses.",
+        "Example: 8(−3 + 7) − 2 · 5. Parentheses: −3 + 7 = 4. Multiply: 8 · 4 = 32 and 2 · 5 = 10. Subtract: 32 − 10 = 22.",
+        "5 − 1 = 4. Square it: 4² = 16. Multiply and divide left to right: 3 · 16 = 48, 48 ÷ 6 = 8. Subtract last: 24 − 8 = 16. The answer is B."
+      ],
+      "wrong": {
+        "A": "You multiplied 3 · 4 before squaring, so you squared 12. Exponents come before multiplying: square the 4 first.",
+        "C": "You skipped the exponent. (5 − 1)² is 4 · 4 = 16, not 4.",
+        "D": "You subtracted 24 − 3 first. Subtraction comes last, after the multiplying and dividing."
+      }
+    },
+    "I-2": {
+      "lesson": "LE 1.1",
+      "tag": "Lesson 1.1 · Ex. 1",
+      "skill": "Order of operations",
+      "hints": [
+        "Work out each choice by itself using the order of operations, then keep the ones that equal 10. Absolute value bars work like parentheses.",
+        "Example: 5² + |3 − 8| ÷ 5. Inside the bars: |−5| = 5. Exponent: 25. Divide: 5 ÷ 5 = 1. Add: 25 + 1 = 26.",
+        "A: 2 + 8 = 10 ✓. B: 6 · 2 = 12 ✗. C: 9 + 1 = 10 ✓. D: 20 − 2 · 16 = −12 ✗. E: 9 + 1 = 10 ✓. F: 25 − 15 + 1 = 11 ✗. Answer: A, C, E."
+      ],
+      "wrong": {
+        "B": "The parentheses make you add first: (2 + 4) · 2 = 6 · 2 = 12, not 10.",
+        "D": "Square first: (3 + 1)² = 16, then 2 · 16 = 32, and 20 − 32 = −12. It is not 10.",
+        "F": "Left to right after multiplying: 25 − 15 + 1 = 11. Don't add 15 + 1 first; that's how you might get 9."
+      }
+    },
+    "I-3": {
+      "lesson": "LE 1.2",
+      "tag": "Lesson 1.2 · Ex. 1",
+      "skill": "Evaluating expressions",
+      "hints": [
+        "Replace m with 8 in 35 + 22m. Remember 22m means 22 times m. Multiply before you add.",
+        "Example: a streaming service costs 10 + 15m for m months. For 4 months: 10 + 15 · 4 = 10 + 60 = $70.",
+        "35 + 22 · 8 = 35 + 176 = $211. The answer is B."
+      ],
+      "wrong": {
+        "A": "You added 35 + 22 + 8. The 22m means 22 times the number of months.",
+        "C": "You multiplied the sign-up fee by 8. The $35 is paid once; the $22 is paid every month.",
+        "D": "You added 35 + 22 first and then multiplied by 8. Multiply 22 · 8 first, then add 35."
+      }
+    },
+    "I-4": {
+      "lesson": "LE 1.2",
+      "tag": "Lesson 1.2 · Ex. 1",
+      "skill": "Evaluating expressions",
+      "hints": [
+        "Put each number in parentheses when you substitute: 3(−2)² − 2(−5). Do the exponent before multiplying by 3.",
+        "Example: 2x² − 4y when x = 3 and y = 5: 2(3)² − 4(5) = 2 · 9 − 20 = 18 − 20 = −2.",
+        "3(−2)² = 3 · 4 = 12. −2(−5) = +10. So 12 + 10 = 22. The answer is C."
+      ],
+      "wrong": {
+        "A": "(−2)² is +4, not −4. A negative times a negative is positive.",
+        "B": "−2 · (−5) is +10, so you add 10. Subtracting 10 is a sign error.",
+        "D": "You multiplied 3 · (−2) first and then squared. Square the −2 first, then multiply by 3."
+      }
+    },
+    "I-5": {
+      "lesson": "LE 1.2",
+      "tag": "Lesson 1.2 · Ex. 2",
+      "skill": "Evaluating expressions: table of values",
+      "hints": [
+        "For each column, put the x value into 4 − 3x yourself. Multiply 3 · x first, then subtract from 4. Compare your answer to Andre's.",
+        "Example: for −3x + 7 when x = −2: −3(−2) + 7 = 6 + 7 = 13. When x = 4: −3(4) + 7 = −12 + 7 = −5.",
+        "x = −2: 4 − 3(−2) = 4 + 6 = 10, correct. x = 0: 4 − 0 = 4, correct. x = 5: 4 − 15 = −11, not 5. x = −1: 4 + 3 = 7, not 1. So 5a YES, 5b YES, 5c NO, 5d NO."
+      ],
+      "why": {
+        "5a": "Multiply first: 3 · (−2) = −6. Then 4 − (−6) means 4 + 6. Compare with 10.",
+        "5b": "3 · 0 = 0, so the output is 4 − 0. Compare with 4.",
+        "5c": "Multiply first: 3 · 5 = 15, then 4 − 15. Don't do 4 − 3 first.",
+        "5d": "3 · (−1) = −3, and 4 − (−3) = 4 + 3. Compare with 1."
+      }
+    },
+    "I-6": {
+      "lesson": "LE 1.3",
+      "tag": "Lesson 1.3 · Ex. 4",
+      "skill": "Distributive property and like terms",
+      "hints": [
+        "Simplify the expression first: multiply −4 by BOTH terms in the parentheses, then combine the x terms. Then check which choices match.",
+        "Example: −5(2x − 1) + 3x − 2 = −10x + 5 + 3x − 2 = −7x + 3. (−5 · −1 = +5.)",
+        "−4 · 2x = −8x and −4 · (−3) = +12. −8x + 12 + 5x = −3x + 12. A matches, C is the same in another order, and −3(x − 4) = −3x + 12 too. Answer: A, C, E."
+      ],
+      "wrong": {
+        "B": "−4 times −3 is +12, not −12. Watch the sign on the second term.",
+        "D": "You only multiplied the −4 by 2x. It goes to the −3 too: −4 · (−3) = +12.",
+        "F": "You dropped the negative on the −4. −4 · 2x is −8x, and −8x + 5x = −3x."
+      }
+    },
+    "I-7": {
+      "lesson": "LE 1.3",
+      "tag": "Lesson 1.3 · Ex. 3",
+      "skill": "Like terms: perimeter expressions",
+      "hints": [
+        "Perimeter means the distance all the way around: a rectangle has two lengths and two widths. Add all four sides, then combine like terms.",
+        "Example: a rectangle with length x + 5 and width 3: 2(x + 5) + 2(3) = 2x + 10 + 6 = 2x + 16.",
+        "2(2x + 3) + 2(x − 1) = 4x + 6 + 2x − 2 = 6x + 4. The answer is C."
+      ],
+      "wrong": {
+        "A": "You added only one length and one width. A rectangle has four sides, so double that.",
+        "B": "You doubled the x terms but not the numbers. 2(2x + 3) is 4x + 6, and 2(x − 1) is 2x − 2.",
+        "D": "You multiplied length times width. That is the area, not the perimeter."
+      }
+    },
+    "I-8": {
+      "lesson": "LE 1.4",
+      "tag": "Lesson 1.4 · Ex. 3",
+      "skill": "One-step equations from a story",
+      "hints": [
+        "Maya pays $15 MORE than Leo, so Leo's cost plus 15 equals Maya's cost. Write that, then undo the + 15.",
+        "Example: Kirk is 14 and his age plus his dad's age is 53: 14 + d = 53. Subtract 14 from both sides: d = 39.",
+        "c + 15 = 52. Subtract 15 from both sides: c = 37. Check: 37 + 15 = 52. The answer is A."
+      ],
+      "wrong": {
+        "B": "Leo pays less than Maya, so his cost plus 15 makes 52. Writing c − 15 = 52 makes Leo pay more.",
+        "C": "\"$15 more\" means adding 15, not multiplying by 15.",
+        "D": "The equation is right, but you added 15 instead of subtracting it. Undo + 15 with − 15."
+      }
+    },
+    "I-9": {
+      "lesson": "LE 1.4",
+      "tag": "Lesson 1.4 · Ex. 2",
+      "skill": "One-step equations from words",
+      "hints": [
+        "\"Quotient\" means divide. For each solving statement, use the inverse operation and then check by substituting.",
+        "Example: \"The product of eleven and a number is seventy-seven\" is 11n = 77. Divide both sides by 11: n = 7.",
+        "9a: n divided by 6 is n/6, so it's TRUE. 9b: multiply both sides by 6: n = −24, so it's FALSE. 9c: −5y = 35, divide by −5: y = −7, so it's TRUE."
+      ],
+      "why": {
+        "9a": "\"The quotient of n and 6\" means n divided by 6. Compare that with the equation shown.",
+        "9b": "Undo dividing by 6 by multiplying both sides by 6. What is −4 · 6? Watch the sign.",
+        "9c": "Dividing both sides by −5 undoes multiplying by −5. Work out 35 ÷ (−5)."
+      }
+    },
+    "I-10": {
+      "lesson": "LE 1.5",
+      "tag": "Lesson 1.5 · Ex. 1",
+      "skill": "Two-step equations: finding the error",
+      "hints": [
+        "Solve it yourself first: undo the + 9, then undo the times 4. Then compare your steps with Jada's.",
+        "Example: 8x − 3 = 85. Add 3 to both sides: 8x = 88. Divide by 8: x = 11. Check: 8 · 11 − 3 = 85.",
+        "To undo + 9, subtract 9: −15 − 9 = −24, so 4x = −24 and x = −6. Jada got −6 in Step 1 because she added 9. The answer is A."
+      ],
+      "wrong": {
+        "B": "To undo times 4 you divide by 4, and Jada did that. Her mistake was in Step 1.",
+        "C": "The x is multiplied by 4, not −4, so dividing by 4 is right. Look at Step 1 instead.",
+        "D": "Check it: 4(−1.5) + 9 = −6 + 9 = 3, not −15. So there is an error."
+      }
+    },
+    "I-11": {
+      "lesson": "LE 1.5",
+      "tag": "Lesson 1.5 · Ex. 4",
+      "skill": "Two-step equations in a story",
+      "hints": [
+        "Let t be the cost of one ticket. Four tickets plus the popcorn is the total: 4t + 9 = 53. Undo the + 9 first, then the times 4.",
+        "Example: Eight more than 3 times a number is 29: 3n + 8 = 29. Subtract 8: 3n = 21. Divide by 3: n = 7.",
+        "4t + 9 = 53. Subtract 9: 4t = 44. Divide by 4: t = 11. Each ticket was $11. The answer is B."
+      ],
+      "wrong": {
+        "A": "You divided 53 by 4 before taking away the $9. Undo the + 9 first.",
+        "C": "You added the $9 instead of subtracting it. The popcorn is part of the $53, so take it away.",
+        "D": "You subtracted 4 instead of dividing by 4. Four tickets means 4 times t."
+      }
+    },
+    "I-12": {
+      "lesson": "LE 1.6",
+      "tag": "Lesson 1.6 · Ex. 1",
+      "skill": "Multi-step equations with the distributive property",
+      "hints": [
+        "Distribute the 3 to both terms in the parentheses. Then get the x terms on one side and the numbers on the other.",
+        "Example: 4(2x − 7) = 20. Distribute: 8x − 28 = 20. Add 28: 8x = 48. Divide by 8: x = 6.",
+        "6x − 15 = 4x + 7. Subtract 4x: 2x − 15 = 7. Add 15: 2x = 22. Divide: x = 11. Check: 3(17) = 51 and 44 + 7 = 51. The answer is D."
+      ],
+      "wrong": {
+        "A": "To undo − 15 you add 15 to both sides: 7 + 15 = 22. Subtracting 15 gives the wrong side.",
+        "B": "You added 4x to the left instead of subtracting it. To move 4x, subtract 4x from both sides.",
+        "C": "You only multiplied the 3 by 2x. It goes to the −5 too: 3 · (−5) = −15."
+      }
+    },
+    "I-13": {
+      "lesson": "LE 1.6",
+      "tag": "Lesson 1.6 · Ex. 4",
+      "skill": "Variables on both sides",
+      "hints": [
+        "Write an expression for each person's savings after w weeks, set them equal and solve. The question asks for weeks, not dollars.",
+        "Example: Katie's coffee cart: start-up cost $460 + $1 per cup, and she earns $3 per cup. 460 + 1x = 3x. Subtract 1x: 460 = 2x, so x = 230 cups.",
+        "120 + 15w = 36 + 22w. Subtract 15w: 120 = 36 + 7w. Subtract 36: 84 = 7w. Divide: w = 12 weeks. The answer is B."
+      ],
+      "wrong": {
+        "A": "7 is the gap in what they save each week. Divide the $84 gap in starting money by it.",
+        "C": "84 is how much more Tasha starts with. You still need to divide by 7.",
+        "D": "$300 is how much each of them has at that time. The question asks how many weeks."
+      }
+    },
+    "I-14": {
+      "lesson": "LE 1.7",
+      "tag": "Lesson 1.7 · Ex. 1–3",
+      "skill": "Number of solutions",
+      "hints": [
+        "Simplify both sides of each equation. If the x terms are the same on both sides, look at the numbers: different numbers means no solution; the same numbers means infinitely many.",
+        "Example: 3x + 4 + 7x = 5(2x + 1) becomes 10x + 4 = 10x + 5. Subtract 10x: 4 = 5, which is false, so there is no solution.",
+        "A: 4x + 6 = 4x + 6, infinitely many. B: 3x − 6 = 3x + 6, no solution. C: −1 = 1, no solution. D: same both sides, infinitely many. E: 4x = 0, x = 0, one solution. F: −x − 4 = −x + 4, no solution. Answer: B, C, F."
+      ],
+      "wrong": {
+        "A": "Distribute: 2(2x + 3) = 4x + 6. Both sides are the same, so there are infinitely many solutions.",
+        "D": "2x + 7 and 7 + 2x are the same expression, so every x works: infinitely many solutions.",
+        "E": "Subtract 2x and 2: 4x = 0, so x = 0. Zero is a solution, so there is one solution."
+      }
+    },
+    "I-15": {
+      "lesson": "LE 1.7",
+      "tag": "Lesson 1.7 · Ex. 1–3",
+      "skill": "Number of solutions",
+      "hints": [
+        "One solution: you end with x = a number (even x = 0). No solution: you end with a false statement like 10 = 5. Infinitely many: you end with a true statement like 0 = 0.",
+        "Example: 6x + 12 = 2x − 5 + 4x + 17 simplifies to 6x + 12 = 6x + 12. Subtract 6x: 12 = 12, always true, so infinitely many solutions.",
+        "15a: 0 = 0 is always true, so infinitely many solutions, FALSE. 15b: 7x = 0 gives x = 0, one solution, TRUE. 15c: 2x + 10 = 2x + 5 gives 10 = 5, no solution, FALSE."
+      ],
+      "why": {
+        "15a": "Ask: is 0 = 0 a true statement or a false one? A true statement means every x works.",
+        "15b": "Divide both sides by 7. Zero is a real answer, so count the solutions.",
+        "15c": "Distribute the 2 to both terms, then subtract 2x. Is what's left true or false?"
+      }
+    },
+    "I-16": {
+      "lesson": "LE 1.8",
+      "tag": "Lesson 1.8 · Ex. 4",
+      "skill": "Inequalities: solving and graphing",
+      "hints": [
+        "Solve like an equation. When you multiply or divide both sides by a NEGATIVE number, flip the inequality sign. Then pick open (< or >) or closed (≤ or ≥) circle.",
+        "Example: −4x + 7 ≤ 19. Subtract 7: −4x ≤ 12. Divide by −4 and flip: x ≥ −3. Closed circle at −3, shade right.",
+        "Subtract 4: −3x > 6. Divide by −3 and flip: x < −2. Open circle at −2, shade to the left. The answer is A."
+      ],
+      "wrong": {
+        "B": "You didn't flip the sign. Dividing by −3 turns > into <, so shade to the left.",
+        "C": "The sign is > (not ≥), so −2 is not a solution. Use an open circle.",
+        "D": "6 ÷ (−3) is −2, not 2. Keep the negative, and flip the sign when dividing by −3."
+      }
+    },
+    "I-17": {
+      "lesson": "LE 1.8",
+      "tag": "Lesson 1.8 · Ex. 1",
+      "skill": "Inequalities from a story",
+      "hints": [
+        "v day passes cost 8v dollars. \"Costs less than the membership\" means 8v < 50. Solve for v.",
+        "Example: \"Vicky has at most $500\" is m ≤ 500. If each game costs $6 and she has at most $30: 6g ≤ 30, so g ≤ 5.",
+        "8v < 50. Divide both sides by 8: v < 6.25. So 6 or fewer visits make day passes cheaper. The answer is A."
+      ],
+      "wrong": {
+        "B": "You divided by a positive 8, so the sign stays the same. Day passes are cheaper for fewer visits, not more.",
+        "C": "8v means 8 times v, so divide by 8. Subtracting 8 doesn't undo multiplying.",
+        "D": "8v means 8 times v, so divide by 8, and the sign should stay <."
+      }
+    },
+    "II-1": {
+      "lesson": "LE 1.1",
+      "tag": "Lesson 1.1 · Ex. 3",
+      "skill": "Order of operations: writing an expression",
+      "hints": [
+        "Find the total cost first, then divide by the number of people. Use parentheses so the whole total gets divided.",
+        "Example: plane tickets $840, hotel $250 and car $130 for 5 people: (840 + 250 + 130) ÷ 5 = 1220 ÷ 5 = $244 each.",
+        "(2 · 14 + 6) ÷ 4 = (28 + 6) ÷ 4 = 34 ÷ 4 = $8.50 per person."
+      ],
+      "answer": "8.50"
+    },
+    "II-2": {
+      "lesson": "LE 1.1",
+      "tag": "Lesson 1.1 · Ex. 2",
+      "skill": "Order of operations",
+      "hints": [
+        "Parentheses and absolute value bars first, then the exponent, then multiply, then subtract.",
+        "Example: (−5 − 3)² − 50. Parentheses: −8. Square: 64. Subtract: 64 − 50 = 14.",
+        "−6 + 2 = −4 and |4 − 9| = |−5| = 5. (−4)² = 16. 3 · 5 = 15. 16 − 15 = 1."
+      ],
+      "answer": "1"
+    },
+    "II-3": {
+      "lesson": "LE 1.2",
+      "tag": "Lesson 1.2 · Ex. 1",
+      "skill": "Evaluating expressions",
+      "hints": [
+        "Substitute with parentheses. The fraction bar is a grouping symbol: work out the top and bottom first, then divide.",
+        "Example: −5(m + y) when m = 2 and y = −6: −5(2 + (−6)) = −5(−4) = 20.",
+        "Top: 4(2) − (−7) = 8 + 7 = 15. Bottom: 2 + 3 = 5. 15 ÷ 5 = 3."
+      ],
+      "answer": "3"
+    },
+    "II-4": {
+      "lesson": "LE 1.2",
+      "tag": "Lesson 1.2 · Ex. 3",
+      "skill": "Evaluating expressions: true or false",
+      "hints": [
+        "Substitute both values into the left side and simplify. If you get 13, the equation is true for those values.",
+        "Example: 3x + 2y = 8 when x = 2 and y = 1: 3(2) + 2(1) = 6 + 2 = 8, so it is true.",
+        "(a) 2(5) − 3(−1) = 10 + 3 = 13, true. (b) 2(4) − 3(1) = 8 − 3 = 5, not 13, false."
+      ],
+      "parts": ["(a) true or false", "(b) true or false"]
+    },
+    "II-5": {
+      "lesson": "LE 1.3",
+      "tag": "Lesson 1.3 · Ex. 4",
+      "skill": "Distributive property and like terms",
+      "hints": [
+        "Distribute the 5 to both terms, then combine the y terms and combine the numbers.",
+        "Example: −5(2x − 1) + 3x − 2 = −10x + 5 + 3x − 2 = −7x + 3.",
+        "5 · 2y = 10y and 5 · (−3) = −15. 10y − 15 − 4y + 9 = 6y − 6."
+      ]
+    },
+    "II-6": {
+      "lesson": "LE 1.3",
+      "tag": "Lesson 1.3 · Ex. 2",
+      "skill": "Distributive property: mental math",
+      "hints": [
+        "98 is close to 100. Write 98 as 100 − 2 and distribute the 6.",
+        "Example: 4(103) = 4(100 + 3) = 400 + 12 = 412.",
+        "6(100 − 2) = 600 − 12 = 588."
+      ],
+      "answer": "588"
+    },
+    "II-7": {
+      "lesson": "LE 1.4",
+      "tag": "Lesson 1.4 · Ex. 2",
+      "skill": "One-step equations from words",
+      "hints": [
+        "\"Product\" means multiply. Write −6n = 42, then undo the multiplying by dividing both sides by −6.",
+        "Example: \"The product of eleven and a number is seventy-seven\": 11n = 77, so n = 77 ÷ 11 = 7.",
+        "−6n = 42. Divide by −6: n = −7. Check: −6 · (−7) = 42."
+      ],
+      "answer": "-7"
+    },
+    "II-8": {
+      "lesson": "LE 1.4",
+      "tag": "Lesson 1.4 · Ex. 3",
+      "skill": "One-step equations from a story",
+      "hints": [
+        "Start with s, take away the $18 case, and $47 is left: s − 18 = 47. Undo the subtraction by adding.",
+        "Example: The sum of Kirk's age (14) and his dad's age is 53: 14 + d = 53, so d = 53 − 14 = 39.",
+        "s − 18 = 47. Add 18 to both sides: s = 65. Check: 65 − 18 = 47."
+      ],
+      "answer": "65"
+    },
+    "II-9": {
+      "lesson": "LE 1.5",
+      "tag": "Lesson 1.5 · Ex. 2",
+      "skill": "Two-step equations",
+      "hints": [
+        "Undo the − 7 first by adding 7 to both sides. Then undo dividing by 4 by multiplying by 4.",
+        "Example: −2 = x/9 + 5. Subtract 5: −7 = x/9. Multiply by 9: x = −63.",
+        "x/4 − 7 = −2. Add 7: x/4 = 5. Multiply by 4: x = 20. Check: 20/4 − 7 = 5 − 7 = −2."
+      ],
+      "answer": "20"
+    },
+    "II-10": {
+      "lesson": "LE 1.5",
+      "tag": "Lesson 1.5 · Ex. 4",
+      "skill": "Two-step equations from words",
+      "hints": [
+        "\"Nine less than 5 times a number\" means 5n − 9 (start with 5n, then take 9 away). Set it equal to 36.",
+        "Example: Eight more than 3 times a number is 29: 3n + 8 = 29, 3n = 21, n = 7.",
+        "5n − 9 = 36. Add 9: 5n = 45. Divide by 5: n = 9. Check: 5 · 9 − 9 = 36."
+      ],
+      "answer": "9"
+    },
+    "II-11": {
+      "lesson": "LE 1.6",
+      "tag": "Lesson 1.6 · Ex. 3",
+      "skill": "Variables on both sides",
+      "hints": [
+        "Distribute on both sides (watch the −3 times −6). Then move the x terms to one side and the numbers to the other.",
+        "Example: 5(x + 8) = −2(x − 13): 5x + 40 = −2x + 26. Add 2x: 7x + 40 = 26. Subtract 40: 7x = −14, x = −2.",
+        "5x + 10 = −3x + 18. Add 3x: 8x + 10 = 18. Subtract 10: 8x = 8. x = 1. Check: 5(3) = 15 and −3(−5) = 15."
+      ],
+      "answer": "1"
+    },
+    "II-12": {
+      "lesson": "LE 1.6",
+      "tag": "Lesson 1.6 · Ex. 4",
+      "skill": "Variables on both sides",
+      "hints": [
+        "Plan A costs 40 + 5g and Plan B costs 25 + 8g. Set them equal and solve for g. Then put g back in to find the cost.",
+        "Example: Katie's coffee cart: 460 + 1x = 3x. Subtract 1x: 460 = 2x, x = 230 cups to break even.",
+        "40 + 5g = 25 + 8g. Subtract 5g: 40 = 25 + 3g. Subtract 25: 15 = 3g, g = 5. Cost: 40 + 5 · 5 = $65 (and 25 + 8 · 5 = $65)."
+      ],
+      "parts": ["Gigabytes", "Cost ($)"]
+    },
+    "II-13": {
+      "lesson": "LE 1.7",
+      "tag": "Lesson 1.7 · Ex. 1",
+      "skill": "Number of solutions",
+      "hints": [
+        "Distribute and combine like terms on the left. Compare both sides: same x terms AND same numbers means infinitely many solutions.",
+        "Example: 6x + 12 = 2x − 5 + 4x + 17 → 6x + 12 = 6x + 12. Subtract 6x: 12 = 12, always true, so infinitely many solutions.",
+        "4x − 12 + 2x = 6x − 12. Subtract 6x from both sides: −12 = −12, which is always true. Infinitely many solutions."
+      ]
+    },
+    "II-14": {
+      "lesson": "LE 1.7",
+      "tag": "Lesson 1.7 · Ex. 2",
+      "skill": "Number of solutions",
+      "hints": [
+        "Simplify the left side. For infinitely many solutions, the two sides must be exactly the same expression.",
+        "Example: 3x + 4 + 7x = 5(2x + 1) → 10x + 4 = 10x + 5. The numbers 4 and 5 differ, so no solution. If the right side were 10x + 4, there would be infinitely many.",
+        "2(3x − 4) + x = 6x − 8 + x = 7x − 8. So the blank must be 8."
+      ],
+      "answer": "8"
+    },
+    "II-15": {
+      "lesson": "LE 1.8",
+      "tag": "Lesson 1.8 · Ex. 4",
+      "skill": "Inequalities: solving and graphing",
+      "hints": [
+        "Subtract 5 from both sides, then divide by −2. Dividing by a negative flips the sign. ≤ or ≥ gets a closed circle.",
+        "Example: −4x + 7 ≤ 19. Subtract 7: −4x ≤ 12. Divide by −4 and flip: x ≥ −3. Closed circle at −3, shade right.",
+        "5 − 2x ≤ 11. Subtract 5: −2x ≤ 6. Divide by −2 and flip: x ≥ −3. Closed circle at −3, shade to the right. Check x = 0: 5 ≤ 11 ✓."
+      ]
+    },
+    "II-16": {
+      "lesson": "LE 1.8",
+      "tag": "Lesson 1.8 · Ex. 1 & 4",
+      "skill": "Inequalities: the sign and the circle",
+      "hints": [
+        "Remember: divide or multiply by a negative → flip the sign. > and < don't include the number itself. \"At most\" means ≤.",
+        "Example: −4x + 7 ≤ 19 → −4x ≤ 12 → x ≥ −3 (flipped). \"Vicky has at most $500\" is m ≤ 500.",
+        "16a: 20 ÷ (−4) = −5 and the sign flips, TRUE. 16b: −5 is not greater than −5, FALSE. 16c: at most $40 means 40 or less, m ≤ 40, TRUE."
+      ],
+      "why": {
+        "16a": "Work out 20 ÷ (−4). Did they flip the sign when dividing by a negative?",
+        "16b": "Put −5 into x > −5. Is −5 > −5 true? Think open circle vs closed circle.",
+        "16c": "\"At most 40\" means 40 is the biggest amount allowed, and 40 itself is OK."
+      }
+    },
+    "II-17": {
+      "lesson": "LE 1.8",
+      "tag": "Lesson 1.8 · Ex. 1",
+      "skill": "Inequalities from a story",
+      "hints": [
+        "The bus plus the tickets can't be more than $150: 60 + 9s ≤ 150. Solve it like a two-step equation.",
+        "Example: Vicky has at most $500 (m ≤ 500). If she spends $100 and then $50 a week: 100 + 50w ≤ 500, 50w ≤ 400, w ≤ 8.",
+        "60 + 9s ≤ 150. Subtract 60: 9s ≤ 90. Divide by 9: s ≤ 10. At most 10 students can go."
+      ]
+    }
+  }
+}

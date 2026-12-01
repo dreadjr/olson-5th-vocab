@@ -1,0 +1,428 @@
+{
+  "entries": {
+    "I-1": {
+      "lesson": "LE 1.1",
+      "tag": "Lesson 1.1 · Ex. 2",
+      "skill": "Order of operations with exponents and negatives",
+      "hints": [
+        "Use the order of operations: parentheses first, then exponents, then multiply and divide from left to right, then add and subtract from left to right.",
+        "Example: 10 − 2(1 − 4)² ÷ 3. Parentheses: 1 − 4 = −3. Exponent: (−3)² = 9. Then 2 · 9 = 18 and 18 ÷ 3 = 6. Last, 10 − 6 = 4.",
+        "Parentheses: 5 − 8 = −3. Exponent: (−3)² = 9, because a negative times a negative is positive. Multiply: 4 · 9 = 36. Divide: 36 ÷ 6 = 6. Then 20 − 6 + 3 = 17. The answer is B."
+      ],
+      "wrong": {
+        "A": "You added 6 + 3 first and then subtracted 9 from 20. Adding and subtracting go left to right: 20 − 6 comes first, then + 3.",
+        "C": "You worked straight left to right (20 − 4 first). Multiplying 4 by the squared part has to happen before you subtract from 20.",
+        "D": "(−3)² is 9, not −9. A negative number times itself is positive."
+      }
+    },
+    "I-2": {
+      "lesson": "LE 1.1",
+      "tag": "Lesson 1.1 · Ex. 1",
+      "skill": "Order of operations with integers",
+      "hints": [
+        "Find the value of each expression one at a time, using the order of operations. A fraction bar works like parentheses: finish the top first, then divide.",
+        "Example: 3 − 2(4 + 1) = 3 − 2 · 5 = 3 − 10 = −7. And (−9 − 3)/4 = −12 ÷ 4 = −3.",
+        "A: 2 − 4 · 2 = 2 − 8 = −6. B: −12 ÷ 2 = −6. C: 2 · 8 = 16, 16 ÷ 4 = 4, and 10 − 4 + 2 = 8. D: 12 ÷ (−4) = −3, then −3 · 2 = −6. E: −5 + 3 · 4 = 7. F: −6 − (−2) = −4. The answers are A, B and D."
+      ]
+    },
+    "I-3": {
+      "lesson": "LE 1.2",
+      "tag": "Lesson 1.2 · Ex. 1",
+      "skill": "Evaluating expressions with negatives and exponents",
+      "hints": [
+        "Put each number in parentheses where its letter was. Square first, then multiply, then add. In −2x², only the x is squared.",
+        "Example: −3x² + 2xy when x = −2 and y = 5. −3(−2)² = −3 · 4 = −12. 2(−2)(5) = −20. Total: −12 + (−20) = −32.",
+        "−2(−3)² = −2 · 9 = −18. 3(−3)(4) = −36. Then −18 + (−36) = −54. The answer is A."
+      ],
+      "wrong": {
+        "B": "You treated (−3)² as −9. A negative times a negative is positive, so (−3)² = 9.",
+        "C": "You squared −2x as one piece. The exponent only belongs to x, so square −3 first and then multiply by −2.",
+        "D": "3xy is 3 · (−3) · 4 = −36, a negative number. You used +36."
+      }
+    },
+    "I-4": {
+      "lesson": "LE 1.2",
+      "tag": "Lesson 1.2 · Ex. 1",
+      "skill": "Evaluating expressions with fractions and negatives",
+      "hints": [
+        "Substitute with parentheses: (5 − (−7)) ÷ (−4) + 2(−4). Work the top of the fraction first, then divide, then add.",
+        "Example: (3 − x)/y + 3y when x = −5 and y = −2. Top: 3 − (−5) = 8. 8 ÷ (−2) = −4. 3(−2) = −6. Total: −4 + (−6) = −10.",
+        "Top: 5 − (−7) = 5 + 7 = 12. Divide: 12 ÷ (−4) = −3. Then 2(−4) = −8. Total: −3 + (−8) = −11. The answer is A."
+      ],
+      "wrong": {
+        "B": "Subtracting a negative is adding: 5 − (−7) = 12, not −2.",
+        "C": "A positive divided by a negative is negative: 12 ÷ (−4) = −3, not 3.",
+        "D": "2y means 2 · (−4) = −8. You used +8."
+      }
+    },
+    "I-5": {
+      "lesson": "LE 1.3",
+      "tag": "Lesson 1.3 · Ex. 4",
+      "skill": "Distributive property with a negative",
+      "hints": [
+        "Multiply −4 by both terms inside its parentheses. The − in front of (x − 5) means −1 times both terms. Then combine like terms.",
+        "Example: −2(3x − 1) − (x − 4) = −6x + 2 − x + 4 = −7x + 6. Watch the signs: −2 · −1 = +2 and −1 · −4 = +4.",
+        "−4 · 2x = −8x and −4 · (−3) = +12. −1 · x = −x and −1 · (−5) = +5. So −8x + 12 − x + 5 = −9x + 17. The answer is C."
+      ],
+      "wrong": {
+        "A": "−4 · (−3) is +12, not −12. A negative times a negative is positive.",
+        "B": "The − in front of (x − 5) changes both signs inside: −(x − 5) = −x + 5, not −x − 5.",
+        "D": "You multiplied −4 by 2x but not by −3. The number outside has to multiply every term inside."
+      }
+    },
+    "I-6": {
+      "lesson": "LE 1.3",
+      "tag": "Lesson 1.3 · Ex. 1",
+      "skill": "Distributive property and like terms: perimeter",
+      "hints": [
+        "Perimeter means the distance all the way around: two lengths and two widths. Write 2(length) + 2(width), distribute, and combine like terms.",
+        "Example: a rectangle is x + 4 long and x − 1 wide. 2(x + 4) + 2(x − 1) = 2x + 8 + 2x − 2 = 4x + 6.",
+        "2(2x − 3) + 2(x + 5) = 4x − 6 + 2x + 10. Like terms: 4x + 2x = 6x and −6 + 10 = 4. Perimeter = 6x + 4. The answer is C."
+      ],
+      "wrong": {
+        "A": "That is only one length plus one width. A rectangle has four sides, so double it.",
+        "B": "You doubled 2x but not −3. 2(2x − 3) = 4x − 6.",
+        "D": "You multiplied the sum of one length and one width by 4. That counts each side twice: it should be 2 times the sum, not 4."
+      }
+    },
+    "I-7": {
+      "lesson": "LE 1.4",
+      "tag": "Lesson 1.4 · Ex. 2",
+      "skill": "One-step equation with decimals",
+      "hints": [
+        "\"The quotient of a number and −0.4\" means n ÷ (−0.4). Write n/(−0.4) = 15. The inverse of dividing is multiplying.",
+        "Example: n ÷ (−0.5) = 8. Multiply both sides by −0.5: n = 8 · (−0.5) = −4. Check: −4 ÷ (−0.5) = 8.",
+        "n/(−0.4) = 15. Multiply both sides by −0.4: n = 15 · (−0.4) = −6. Check: −6 ÷ (−0.4) = 15. The answer is B."
+      ],
+      "wrong": {
+        "A": "You divided 15 by −0.4. To undo dividing by −0.4 you multiply by −0.4.",
+        "C": "A positive times a negative is negative: 15 · (−0.4) = −6.",
+        "D": "You added 15 and −0.4. The word quotient means divide, so undo it by multiplying."
+      }
+    },
+    "I-8": {
+      "lesson": "LE 1.4",
+      "tag": "Lesson 1.4 · Ex. 1",
+      "skill": "One-step equation: checking a solution",
+      "hints": [
+        "Substitute −12 for x in each equation. If both sides come out equal, that equation has the solution x = −12.",
+        "Example: is x = −6 a solution of x/3 = −2? −6 ÷ 3 = −2. Yes. Is it a solution of −2x = −12? −2(−6) = 12, not −12. No.",
+        "A: −12 + 15 = 3, yes. B: −3(−12) = 36, not −36. C: −12 ÷ 4 = −3, yes. D: −(2/3)(−12) = 8, yes. E: −12 − 8 = −20, not 20. F: −(−12) = 12, not −12. The answers are A, C and D."
+      ]
+    },
+    "I-9": {
+      "lesson": "LE 1.5",
+      "tag": "Lesson 1.5 · Ex. 2",
+      "skill": "Two-step equation with fractions",
+      "hints": [
+        "Undo the adding first: subtract 3/4 from both sides. Then undo multiplying by 1/2 by multiplying both sides by 2.",
+        "Example: (1/3)x + 1/2 = 1. Subtract 1/2: (1/3)x = 1/2. Multiply by 3: x = 3/2. Check: 1/2 + 1/2 = 1.",
+        "Subtract 3/4: (1/2)x = 1 − 3/4 = 1/4. Multiply by 2: x = 2/4 = 1/2. Check: (1/2)(1/2) = 1/4 and 1/4 + 3/4 = 1. The answer is C."
+      ],
+      "wrong": {
+        "A": "You multiplied 1/4 by 1/2. To undo multiplying by 1/2 you multiply by 2 (or divide by 1/2).",
+        "B": "You got (1/2)x = 1/4 and stopped. That is half of x, so x is twice as much.",
+        "D": "You added 3/4 to 1. To undo + 3/4, subtract 3/4 from both sides."
+      }
+    },
+    "I-10": {
+      "lesson": "LE 1.5",
+      "tag": "Lesson 1.5 · Exercise 13",
+      "skill": "Two-step equation from words",
+      "hints": [
+        "\"The quotient of a number and 3\" is n/3. \"Six less than\" it means start with n/3 and take 6 away. Write the equation, then solve it.",
+        "Example: \"Four less than the quotient of a number and 2 is 1\" is n/2 − 4 = 1. Add 4: n/2 = 5. Multiply by 2: n = 10.",
+        "The sentence is n/3 − 6 = −1, so 10a is true and 10b is not. Add 6: n/3 = 5. Multiply by 3: n = 15. So 10c is true, and 15 is positive, so 10d is not."
+      ],
+      "why": {
+        "10a": "Six less than something means the something comes first, then subtract 6.",
+        "10b": "6 − n/3 takes the quotient away from 6. Is that six less than the quotient, or the quotient less than six?",
+        "10c": "Solve n/3 − 6 = −1: add 6 to both sides, then multiply by 3. Then check it.",
+        "10d": "Find the number first (add 6, then multiply by 3). Is it above or below zero?"
+      }
+    },
+    "I-11": {
+      "lesson": "LE 1.5",
+      "tag": "Lesson 1.5 · Exercise 11",
+      "skill": "Two-step equation: finding the error",
+      "hints": [
+        "Check each step. To get −3x alone, what do you do to undo the −4 on the left side?",
+        "Example: −2 − 5x = 13. Add 2 to both sides: −5x = 15. Divide by −5: x = −3. Check: −2 − 5(−3) = −2 + 15 = 13.",
+        "To undo −4, add 4 to both sides: −3x = 11 + 4 = 15. Jordin subtracted 4 and got 7. Then x = 15 ÷ (−3) = −5. Check: −4 + 15 = 11. The answer is A."
+      ],
+      "wrong": {
+        "B": "Step 2 was fine for her Step 1: to undo multiplying by −3 you divide by −3. The mistake happened earlier.",
+        "C": "There is only one x term, so there is nothing to move. Start by undoing the −4.",
+        "D": "Check her answer: −4 − 3(−7/3) = −4 + 7 = 3, not 11. So there is a mistake."
+      }
+    },
+    "I-12": {
+      "lesson": "LE 1.6",
+      "tag": "Lesson 1.6 · Ex. 2",
+      "skill": "Variables on both sides with decimals",
+      "hints": [
+        "Get the x terms on one side: subtract 1.3x from both sides. Then add 8.5 to both sides. Then divide.",
+        "Example: 2.5x − 4 = 0.5x + 6. Subtract 0.5x: 2x − 4 = 6. Add 4: 2x = 10. Divide: x = 5.",
+        "Subtract 1.3x: 3.3x − 8.5 = 1.4. Add 8.5: 3.3x = 9.9. Divide by 3.3: x = 3. Check: 4.6(3) − 8.5 = 5.3 and 1.3(3) + 1.4 = 5.3. The answer is B."
+      ],
+      "wrong": {
+        "A": "9.9 ÷ 3.3 is 3, not 0.3. Check the decimal: 3.3 · 3 = 9.9.",
+        "C": "You added 1.3x to the left side. To move +1.3x off the right side, subtract it from both sides.",
+        "D": "To undo − 8.5, add 8.5 to both sides. You subtracted it."
+      }
+    },
+    "I-13": {
+      "lesson": "LE 1.6",
+      "tag": "Lesson 1.6 · Ex. 3",
+      "skill": "Multi-step equation with parentheses on both sides",
+      "hints": [
+        "Distribute on both sides first. The −3 has to multiply both 2x and −5. Then combine like terms, move the x terms to one side, and solve.",
+        "Example: −2(x − 4) = 3(x + 1) − 5. Left: −2x + 8. Right: 3x + 3 − 5 = 3x − 2. Add 2x: 8 = 5x − 2. Add 2: 10 = 5x, x = 2.",
+        "Left: −3 · 2x = −6x and −3 · (−5) = +15. Right: 4x + 4 − 9 = 4x − 5. So −6x + 15 = 4x − 5. Add 6x: 15 = 10x − 5. Add 5: 20 = 10x, so x = 2. The answer is B."
+      ],
+      "wrong": {
+        "A": "−3 · (−5) is +15, not −15. A negative times a negative is positive.",
+        "C": "4(x + 1) is 4x + 4. You multiplied only the x by 4.",
+        "D": "−6x − 4x is −10x, not −2x. Moving 4x to the left side makes the x term more negative."
+      }
+    },
+    "I-14": {
+      "lesson": "LE 1.6",
+      "tag": "Lesson 1.6 · Exercise 19",
+      "skill": "Variables on both sides: two accounts",
+      "hints": [
+        "Write an expression for each person after w weeks. Taking out money subtracts, adding money adds. Set the two expressions equal and solve for w.",
+        "Example: Ana has $100 and spends $5 a week; Ben has $40 and saves $10 a week. 100 − 5w = 40 + 10w. Add 5w: 100 = 40 + 15w. Subtract 40: 60 = 15w, w = 4.",
+        "800 − 40w = 310 + 30w. Add 40w: 800 = 310 + 70w. Subtract 310: 490 = 70w, so w = 7. Check: 800 − 280 = 520 and 310 + 210 = 520. The answer is A."
+      ],
+      "wrong": {
+        "B": "You used 40 − 30 = 10. One amount goes down and the other goes up, so the gap shrinks by 40 + 30 = 70 each week.",
+        "C": "$520 is how much money each one has. The question asks for the number of weeks.",
+        "D": "70 is how much the gap closes each week. Divide the $490 gap by 70 to get the weeks."
+      }
+    },
+    "I-15": {
+      "lesson": "LE 1.7",
+      "tag": "Lesson 1.7 · Ex. 1–3",
+      "skill": "Number of solutions",
+      "hints": [
+        "Simplify both sides. If the x terms cancel and you get something true (like 5 = 5), there are infinitely many solutions. Something false (like 2 = 4) means no solution. If you get x = a number, there is one solution.",
+        "Example: 2(x + 1) = 2x + 5 becomes 2x + 2 = 2x + 5, then 2 = 5, false: no solution. But 5x + 1 = 2x + 1 becomes 3x = 0, so x = 0: one solution.",
+        "15a: 6x − 12 = 6x − 12, always true: infinitely many. 15b: 4x + 2 = 4x + 4 gives 2 = 4: no solution. 15c: 2x − 6 = 2x − 3 gives −6 = −3: no solution, not one. 15d: 4x = 0, so x = 0 is one solution."
+      ],
+      "why": {
+        "15a": "Distribute the 3 on the left. Are the two sides exactly the same?",
+        "15b": "Combine 5x − x on the left and distribute on the right. What happens when you subtract 4x from both sides?",
+        "15c": "Distribute the 2. After you subtract 2x from both sides, is the statement left true or false?",
+        "15d": "Subtract 3x and add 4 on both sides. Zero can be a solution."
+      }
+    },
+    "I-16": {
+      "lesson": "LE 1.7",
+      "tag": "Lesson 1.7 · Ex. 2",
+      "skill": "Number of solutions: infinitely many",
+      "hints": [
+        "Simplify each side of each equation. Infinitely many solutions means both sides end up exactly the same.",
+        "Example: 2(x + 3) − x = x + 6 becomes 2x + 6 − x = x + 6, so x + 6 = x + 6. Every x works: infinitely many solutions.",
+        "B: 4x − x + 5 = 3x + 5, the same on both sides. A: −2x − 6 = −2x + 6 gives −6 = 6, no solution. C: x = 0, one solution. D: x = 1, one solution. The answer is B."
+      ],
+      "wrong": {
+        "A": "Distribute the −2: −2x − 6. The right side is −2x + 6, so you get −6 = 6, false. That is no solution.",
+        "C": "6x = 0 has one solution, x = 0. Zero is a real answer, not no answer.",
+        "D": "Subtract 2x and 2 from both sides: x = 1. That is one solution."
+      }
+    },
+    "I-17": {
+      "lesson": "LE 1.8",
+      "tag": "Lesson 1.8 · Ex. 4",
+      "skill": "Inequalities: dividing by a negative and graphing",
+      "hints": [
+        "Solve like an equation: subtract 5, then divide by −3. When you multiply or divide both sides by a negative number, flip the inequality sign.",
+        "Example: −2x + 1 ≥ 7. Subtract 1: −2x ≥ 6. Divide by −2 and flip: x ≤ −3. Closed circle at −3 (≤ includes it), shade to the left.",
+        "Subtract 5: −3x ≥ 6. Divide by −3 and flip: x ≤ −2. A closed circle at −2, because −2 is included, shaded left. The answer is B."
+      ],
+      "wrong": {
+        "A": "You forgot to flip the sign when you divided by −3. It should be x ≤ −2, shaded to the left.",
+        "C": "≤ means −2 is included, so the circle should be filled in, not open.",
+        "D": "6 ÷ (−3) is −2, not 2. The circle belongs at −2."
+      }
+    },
+    "I-18": {
+      "lesson": "LE 1.8",
+      "tag": "Lesson 1.8 · Ex. 1 & 4",
+      "skill": "Inequalities from words",
+      "hints": [
+        "\"Five less than −2 times a number\" is −2n − 5. \"Is greater than 9\" is > 9. Solve, and flip the sign if you divide by a negative.",
+        "Example: \"Three less than −4 times a number is less than 5\": −4n − 3 < 5. Add 3: −4n < 8. Divide by −4 and flip: n > −2.",
+        "−2n − 5 > 9. Add 5: −2n > 14. Divide by −2 and flip: n < −7. Check n = −8: −2(−8) − 5 = 11, and 11 > 9. The answer is B."
+      ],
+      "wrong": {
+        "A": "You divided by −2 but didn't flip the sign. Dividing by a negative flips > to <.",
+        "C": "To undo − 5, add 5 to both sides. You subtracted 5 and got −2n > 4.",
+        "D": "You dropped the negative when you divided 14 by −2. Divide by −2 and flip the sign: n < −7."
+      }
+    },
+    "II-1": {
+      "lesson": "LE 1.1",
+      "tag": "Lesson 1.1 · Exercise 1",
+      "skill": "Order of operations: finding the error",
+      "hints": [
+        "Work it yourself. Multiplication and division are partners: do them in order from left to right, whichever comes first.",
+        "Example: 18 ÷ 3 · 2 = 6 · 2 = 12, not 18 ÷ 6 = 3. Division came first, so it goes first.",
+        "Parentheses: 3 − 7 = −4. Left to right: 24 ÷ 4 = 6, then 6 · 2 = 12. Last: 12 − (−4) = 12 + 4 = 16. Ava is right. Ken did 4 · 2 first: 24 ÷ 8 = 3 and 3 + 4 = 7."
+      ],
+      "answer": "16"
+    },
+    "II-2": {
+      "lesson": "LE 1.2",
+      "tag": "Lesson 1.2 · Ex. 1",
+      "skill": "Evaluating expressions with fractions and exponents",
+      "hints": [
+        "Substitute: 6(1/2) − (−4)²/2. Square first, then multiply and divide, then subtract.",
+        "Example: 4x − y²/3 when x = 1/2 and y = −3. 4(1/2) = 2. (−3)² = 9 and 9 ÷ 3 = 3. 2 − 3 = −1.",
+        "6 · 1/2 = 3. (−4)² = 16, and 16 ÷ 2 = 8. So 3 − 8 = −5."
+      ],
+      "answer": "-5"
+    },
+    "II-3": {
+      "lesson": "LE 1.3",
+      "tag": "Lesson 1.3 · Ex. 4",
+      "skill": "Distributive property and like terms",
+      "hints": [
+        "Distribute −2 (including its sign) to both 3x and −4. Then combine the x terms and the numbers.",
+        "Example: 5 − 3(2x − 1) + 4x = 5 − 6x + 3 + 4x = −2x + 8.",
+        "−2 · 3x = −6x and −2 · (−4) = +8. So 7 − 6x + 8 + 5x. Numbers: 7 + 8 = 15. x terms: −6x + 5x = −x. Answer: −x + 15."
+      ]
+    },
+    "II-4": {
+      "lesson": "LE 1.3",
+      "tag": "Lesson 1.3 · Ex. 3",
+      "skill": "Like terms with decimals",
+      "hints": [
+        "Group the a terms, the b terms and the plain numbers. Keep each sign with the term after it.",
+        "Example: 2.5m + 4n − 1 − 3.5m − n = (2.5 − 3.5)m + (4 − 1)n − 1 = −m + 3n − 1.",
+        "a terms: 0.5a − 1.5a = −1a = −a. b terms: −3b + b = −2b. Numbers: 2 − 6 = −4. Answer: −a − 2b − 4."
+      ]
+    },
+    "II-5": {
+      "lesson": "LE 1.4",
+      "tag": "Lesson 1.4 · Exercise 16",
+      "skill": "One-step equation with mixed numbers",
+      "hints": [
+        "\"Increased by\" means add: n + 2 3/4 = −1 1/2. Undo the adding by subtracting 2 3/4 from both sides.",
+        "Example: n + 1 1/4 = −2 1/2. n = −2 1/2 − 1 1/4 = −3 3/4. (In decimals: −2.5 − 1.25 = −3.75.)",
+        "n = −1 1/2 − 2 3/4. In decimals: −1.5 − 2.75 = −4.25, which is −4 1/4. Check: −4.25 + 2.75 = −1.5."
+      ],
+      "answer": "-4.25"
+    },
+    "II-6": {
+      "lesson": "LE 1.4",
+      "tag": "Lesson 1.4 · Exercise 17",
+      "skill": "One-step equation with a fraction",
+      "hints": [
+        "\"Two-thirds of a number\" is (2/3)n. Undo multiplying by 2/3 by multiplying both sides by its reciprocal, 3/2.",
+        "Example: (3/4)n = −12. Multiply by 4/3: n = −12 · 4/3 = −16. Check: (3/4)(−16) = −12.",
+        "(2/3)n = −14. Multiply by 3/2: n = −14 · 3/2 = −21. Check: (2/3)(−21) = −14."
+      ],
+      "answer": "-21"
+    },
+    "II-7": {
+      "lesson": "LE 1.5",
+      "tag": "Lesson 1.5 · Exercise 11",
+      "skill": "Two-step equation: finding the error",
+      "hints": [
+        "What should you do to undo + 3? Compare that with what Jordin did in Step 1.",
+        "Example: x/(−2) + 5 = 9. Subtract 5: x/(−2) = 4. Multiply by −2: x = −8. Check: −8 ÷ (−2) + 5 = 9.",
+        "Jordin added 3 instead of subtracting 3. Subtract 3: x/(−5) = 4. Multiply by −5: x = −20. Check: −20 ÷ (−5) = 4, and 4 + 3 = 7."
+      ],
+      "answer": "-20"
+    },
+    "II-8": {
+      "lesson": "LE 1.5",
+      "tag": "Lesson 1.5 · Ex. 4",
+      "skill": "Two-step equation from words",
+      "hints": [
+        "\"One-fourth of a number\" is n/4. \"The sum of 9 and\" it is 9 + n/4. Set it equal to −3 and solve.",
+        "Example: \"The sum of 5 and one-third of a number is −1\": 5 + n/3 = −1. Subtract 5: n/3 = −6. Multiply by 3: n = −18.",
+        "9 + n/4 = −3. Subtract 9: n/4 = −12. Multiply by 4: n = −48. Check: −48 ÷ 4 = −12, and 9 + (−12) = −3."
+      ],
+      "answer": "-48"
+    },
+    "II-9": {
+      "lesson": "LE 1.6",
+      "tag": "Lesson 1.6 · Ex. 3",
+      "skill": "Multi-step equation with a fraction",
+      "hints": [
+        "Distribute 2/3 to both 6x and −9 first. Then get the x terms on one side.",
+        "Example: (1/2)(4x − 6) = x + 3. Distribute: 2x − 3 = x + 3. Subtract x: x − 3 = 3. Add 3: x = 6.",
+        "(2/3)(6x) = 4x and (2/3)(−9) = −6. So 4x − 6 = 3x − 8. Subtract 3x: x − 6 = −8. Add 6: x = −2. Check: (2/3)(−21) = −14 and 3(−2) − 8 = −14."
+      ],
+      "answer": "-2"
+    },
+    "II-10": {
+      "lesson": "LE 1.6",
+      "tag": "Lesson 1.6 · Exercise 21",
+      "skill": "Variables on both sides: finding the error",
+      "hints": [
+        "Check each step. Step 1 subtracted 5x from both sides. In Step 2, what undoes − 7?",
+        "Example: 2x − 3 = 4x − 9. Subtract 4x: −2x − 3 = −9. Add 3: −2x = −6. Divide by −2: x = 3.",
+        "Step 1 is right. In Step 2, add 7 to both sides: −2x = −11 + 7 = −4. Francisco subtracted 7. Then x = −4 ÷ (−2) = 2. Check: 3(2) − 7 = −1 and 5(2) − 11 = −1."
+      ],
+      "answer": "2"
+    },
+    "II-11": {
+      "lesson": "LE 1.7",
+      "tag": "Lesson 1.7 · Ex. 1–3",
+      "skill": "Number of solutions",
+      "hints": [
+        "Distribute and combine like terms on each side. Then try to get x alone. If the x terms disappear, decide whether what's left is true or false.",
+        "Example: 2(x + 4) − x = x + 8 becomes x + 8 = x + 8, always true: infinitely many. But 3(x + 1) = 3x + 1 becomes 3 = 1, false: no solution.",
+        "(a) Left: 4x − 12 + 2x = 6x − 12. Right: 6x + 6 − 18 = 6x − 12. The sides match: infinitely many solutions. (b) Left: 6x + 3 − x = 5x + 3. Subtract 5x: 3 = −3, false: no solution."
+      ],
+      "parts": ["(a) Solution(s)", "(b) Solution(s)"]
+    },
+    "II-12": {
+      "lesson": "LE 1.7",
+      "tag": "Lesson 1.7 · Exercise 17",
+      "skill": "Number of solutions: who is right",
+      "hints": [
+        "Distribute on the left. Having 8x on both sides is not enough: the numbers have to match too.",
+        "Example: 3(x + 2) = 3x − 6 becomes 3x + 6 = 3x − 6, so 6 = −6, false: no solution. Changing −6 to +6 makes both sides 3x + 6: infinitely many.",
+        "8(x − 5) = 8x − 40. So 8x − 40 = 8x + 40 gives −40 = 40, which is never true. Logan is right: no solution. Changing +40 to −40 makes both sides 8x − 40, so there are infinitely many solutions."
+      ],
+      "parts": ["Who is right, and why?", "Your new equation"]
+    },
+    "II-13": {
+      "lesson": "LE 1.8",
+      "tag": "Lesson 1.8 · Ex. 3",
+      "skill": "Inequalities with parentheses",
+      "hints": [
+        "Distribute −6 first. Get the x terms on one side. If you divide by a negative, flip the sign. Then graph: open circle for < or >, closed for ≤ or ≥.",
+        "Example: −2(x − 1) < x + 8. −2x + 2 < x + 8. Subtract x: −3x + 2 < 8. Subtract 2: −3x < 6. Divide by −3 and flip: x > −2. Open circle at −2, shade right.",
+        "−6x + 12 < 3x − 15. Subtract 3x: −9x + 12 < −15. Subtract 12: −9x < −27. Divide by −9 and flip: x > 3. Open circle at 3, shade right. Check x = 4: −6(2) = −12 and 12 − 15 = −3, and −12 < −3."
+      ]
+    },
+    "II-14": {
+      "lesson": "LE 1.8",
+      "tag": "Lesson 1.8 · Exercise 17",
+      "skill": "Inequalities: word problem",
+      "hints": [
+        "\"At most 960\" means ≤ 960. The total weight is the pallet plus 65 pounds for each box: 180 + 65b.",
+        "Example: a cart holds at most 100 pounds and already has 20 pounds on it. Each bag is 16 pounds. 20 + 16b ≤ 100. 16b ≤ 80, so b ≤ 5: at most 5 bags.",
+        "(a) 180 + 65b ≤ 960. (b) Subtract 180: 65b ≤ 780. Divide by 65: b ≤ 12. (c) 12 boxes. Check: 180 + 65 · 12 = 960, right at the limit."
+      ],
+      "parts": ["(a) Inequality", "(b) Solution", "(c) Greatest number of boxes"]
+    },
+    "II-15": {
+      "lesson": "LE 1.6",
+      "tag": "Lesson 1.6 · Ex. 4 & Exercise 22",
+      "skill": "Variables on both sides: comparing two plans",
+      "hints": [
+        "Each cost is sign-up fee + monthly price · m. Set the two costs equal to find when they are the same. For a year, use m = 12.",
+        "Example: Plan X is $10 + $5 per month and Plan Y is $4 + $7 per month. 10 + 5m = 4 + 7m. Subtract 5m and 4: 6 = 2m, so m = 3. Both cost $25 after 3 months.",
+        "(a) A: 60 + 18.5m. B: 24 + 23m. (b) Subtract 18.5m: 60 = 24 + 4.5m. Subtract 24: 36 = 4.5m, so m = 8. (c) After 8 months both cost $208. (d) A: 60 + 18.5 · 12 = $282. B: 24 + 23 · 12 = $300. Gym A is $18 less."
+      ],
+      "parts": ["(a) Gym A and Gym B expressions", "(b) Equation and solution", "(c) What it means", "(d) Cheaper for a year, and by how much"]
+    }
+  }
+}

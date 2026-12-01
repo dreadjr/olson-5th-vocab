@@ -459,7 +459,7 @@
     const lone = [...host.querySelectorAll('.opt')].filter((o) => !inRows.has(o));
     const word = (o) => o.textContent.trim().toUpperCase();
     const letters = () => new Set(input.value.toUpperCase().match(/\b[A-H]\b/g) || []);
-    const rowPicks = () => Object.fromEntries([...input.value.matchAll(/(\d+[a-z])\s*(YES|NO)/gi)].map((m) => [m[1].toLowerCase(), m[2].toUpperCase()]));
+    const rowPicks = () => Object.fromEntries([...input.value.matchAll(/(\d+[a-z])\s*(YES|NO|TRUE|FALSE)/gi)].map((m) => [m[1].toLowerCase(), m[2].toUpperCase()]));
     const set = (v) => { input.value = v; input.dispatchEvent(new Event('input')); };
     const sync = () => {
       const L = letters(), R = rowPicks(), lead = input.value.trim().match(/^(YES|NO)\b/i)?.[1]?.toUpperCase();
@@ -837,7 +837,7 @@
       return m && { letters: new Set(m[1].match(/[A-H]/g)) };
     }
     if (host.querySelector('.tf')) {
-      const pairs = [...text.matchAll(/(\d+[a-z])\s+(YES|NO)/gi)];
+      const pairs = [...text.matchAll(/(\d+[a-z])\s+(YES|NO|TRUE|FALSE)/gi)];
       return pairs.length ? { rows: Object.fromEntries(pairs.map((m) => [m[1].toLowerCase(), m[2].toUpperCase()])) } : null;
     }
     return null;
@@ -850,7 +850,7 @@
       const note = got.size === 1 && key.notes?.[[...got][0]]; // why that wrong choice is tempting (help.json "wrong")
       return { correct: ok, feedback: ok ? '' : note ? `${note} Try again.` : key.letters.size > 1 ? 'Look at each choice again: one of yours is off, or one is missing. Help has a hint.' : 'Try another choice, or open Help for a hint.' };
     }
-    const got = Object.fromEntries([...answer.matchAll(/(\d+[a-z])\s*(YES|NO)/gi)].map((m) => [m[1].toLowerCase(), m[2].toUpperCase()]));
+    const got = Object.fromEntries([...answer.matchAll(/(\d+[a-z])\s*(YES|NO|TRUE|FALSE)/gi)].map((m) => [m[1].toLowerCase(), m[2].toUpperCase()]));
     const wrong = Object.keys(key.rows).filter((k) => got[k] !== key.rows[k]);
     const missing = wrong.filter((k) => !got[k]);
     const feedback = !wrong.length ? '' : missing.length === wrong.length ? `Answer ${missing.join(', ')} too.`

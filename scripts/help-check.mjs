@@ -61,7 +61,7 @@ export function helpErrors(html, help, lessons) {
       for (const [row, note] of Object.entries(e.why || {})) {
         if (!/^\d+[a-z]$/.test(row) || !keys[id]?.includes(`${row} `)) errs.push(`${id}: "why" row ${row} isn't a YES/NO row in the key`);
         if (typeof note !== 'string' || !note.trim() || note.length > 220) errs.push(`${id}: "why" ${row} must be a sentence under 220 characters`);
-        else if (/\b(YES|NO)\b/.test(note)) errs.push(`${id}: "why" ${row} gives away YES or NO`);
+        else if (/\b(YES|NO|TRUE|FALSE)\b/.test(note)) errs.push(`${id}: "why" ${row} gives away the answer`);
       }
     }
     if (e.parts !== undefined && !(Array.isArray(e.parts) && e.parts.length > 1 && e.parts.every((x) => typeof x === 'string' && x.trim() && x.length <= 120)))
