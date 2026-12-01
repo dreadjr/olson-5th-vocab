@@ -90,3 +90,12 @@ The Block 5 review forms (B, C, D) tag each answer with its lesson, example and 
 | 5.4 | Direct Variation Equations | 190 | [text](https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=14684), [worksheet](https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=14687) |
 | 5.5 | Recognizing Direct Variation | 196 | [text](https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=14696), [worksheet](https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=14699) |
 | Review | Block 5 review | 203 | [text](https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=14719), [worksheet](https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=14720) |
+
+## Linear Equations, Block 1 ~ Expressions and Equations
+
+The class's book after Proportions & Probability (Nov 2026). Course: https://www.corefocusonmath.com/classrooms/course/view.php?id=31 (same login).
+Other Core Focus courses are ids 25–33 (28 is Rational Numbers & Equations, 29 is P&P).
+Lessons: 1.1 Order of Operations, 1.2 Evaluating Expressions, 1.3 The Distributive Property, 1.4 Solving One-Step Equations,
+1.5 Solving Two-Step Equations, 1.6 Solving Multi-Step Equations, 1.7 Solutions to Linear Equations, 1.8 Linear Inequalities in One Variable.
+Student texts are `mod/resource/view.php?id=` 15045, 15057, 15069, 15081, 15093, 15105, 15117, 15129; Block 1 Review text 15152, worksheet 16543.
+The `le-*` templates in `math/practice.js` follow these and the Block 1 Review. There are no class exit quizzes for this book in the Schoology export yet.

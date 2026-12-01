@@ -97,9 +97,9 @@ if (reviews.length) {
   // "Exit quiz reviews: 1.1 · 1.2 · … · Block test review" under a block, from math/quizzes.js
   const quizLinks = (group) => {
     const qs = globalThis.QuizReviews.filter((q) => q.group === group);
-    return qs.length ? `<p class="quiz-links">Exit quiz reviews: ${qs.map((q) => `<a href="gen/?quiz=${q.id}">${esc(q.id.replace(/^rne-/, ''))}</a>`).join(' · ')} · <a href="gen/?test=${group}"><b>Block test review</b></a></p>` : '';
+    return qs.length ? `<p class="quiz-links">${group === 'le' ? 'Lesson reviews' : 'Exit quiz reviews'}: ${qs.map((q) => `<a href="gen/?quiz=${q.id}">${esc(q.id.replace(/^(rne|le)-/, ''))}</a>`).join(' · ')} · <a href="gen/?test=${group}"><b>Block test review</b></a></p>` : '';
   };
-  const genBlocks = new Set(Object.values(globalThis.Practice.kinds).map((k) => (k.lesson.startsWith('RNE') ? 'rne' : k.lesson.split('.')[0])));
+  const genBlocks = new Set(Object.values(globalThis.Practice.kinds).map((k) => (k.lesson.startsWith('RNE') ? 'rne' : k.lesson.startsWith('LE') ? 'le' : k.lesson.split('.')[0])));
   const groups = [...new Set(reviews.map(r => r.block))].map(block => {
     const rs = reviews.filter(r => r.block === block);
     const lis = rs.map(r => {
@@ -113,7 +113,9 @@ if (reviews.length) {
   }).join('\n  ');
   // Rational Numbers & Equations (the class's unit before this book): practice forms only, no reviews.
   const rne = genBlocks.has('rne') ? `\n  <h2>Rational Numbers and Equations<small>Integers, multiplying and dividing rational numbers, solving equations</small><a class="gen-link" href="gen/?block=rne">New practice form →</a></h2>${quizLinks('rne')}` : '';
-  writeFileSync(join(DIST, 'math', 'index.html'), fill(MATH_INDEX, { '{{REVIEW_GROUPS}}': groups + rne }));
+  // Linear Equations (the class's current book) goes first.
+  const le = genBlocks.has('le') ? `<h2>Linear Equations, Block 1<small>Expressions and equations: order of operations through how many solutions</small><a class="gen-link" href="gen/?block=le">New practice form →</a></h2>${quizLinks('le')}\n  ` : '';
+  writeFileSync(join(DIST, 'math', 'index.html'), fill(MATH_INDEX, { '{{REVIEW_GROUPS}}': le + groups + rne }));
 }
 
 // Writing practice: writing/ copied as-is, plus every set's words for "use this week's words".

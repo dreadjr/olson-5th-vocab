@@ -21,6 +21,14 @@ test('every template makes sound problems whose answers check', () => {
   }
 });
 
+test('how many solutions: the ways people write it', () => {
+  const p = { choice: 'no', options: ['one', 'no', 'infinitely'] };
+  for (const typed of ['no solution', 'None', 'no']) assert.equal(Practice.check(p, typed), true, typed);
+  assert.equal(Practice.check(p, 'one solution'), false);
+  assert.equal(Practice.check({ ...p, choice: 'infinitely' }, 'infinite solutions'), true);
+  assert.equal(Practice.check({ ...p, choice: 'infinitely' }, 'Infinitely many'), true);
+});
+
 test('same seed, same problem', () => {
   assert.deepEqual(Practice.make('no-repeat', 7), Practice.make('no-repeat', 7));
 });

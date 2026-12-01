@@ -46,7 +46,8 @@ test('a generated practice form has 12 problems', { skip }, async () => {
   assert.ok(html.includes('Form 12345'));
   assert.equal(count(await dom('/math/gen/?quiz=rne-3.5&seed=5'), 'class="gen-q"'), 8, 'quiz review: 4 questions, 2 rounds');
   assert.equal(count(await dom('/math/gen/?test=1&seed=5'), 'class="gen-q"'), 19, 'block 1 test review: every 1.x exit quiz');
-  for (const b of ['1', '2', '3', 'rne']) assert.equal(count(await dom(`/math/gen/?block=${b}&seed=7`), 'class="gen-q"'), 12, `block ${b}`);
+  assert.equal(count(await dom('/math/gen/?test=le&seed=5'), 'class="gen-q"'), 25, 'LE block 1 test review: every lesson review');
+  for (const b of ['1', '2', '3', 'rne', 'le']) assert.equal(count(await dom(`/math/gen/?block=${b}&seed=7`), 'class="gen-q"'), 12, `block ${b}`);
 });
 
 test('Blocks 1-3 forms get the study UI too', { skip }, async () => {

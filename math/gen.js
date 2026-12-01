@@ -3,8 +3,10 @@
 // Check, Hint, Step by step and Watch it. The seed is the form's number: the same seed gives the same form, so it can be
 // printed or redone. Answers given are kept in this browser per form.
 (() => {
-  const TOPICS = { 1: 'Ratios and Rates', 2: 'Proportions and Similarity', 3: 'Percents', 4: 'Probability and Random Sampling', 5: 'Direct Variation', rne: 'Rational Numbers and Equations' };
-  const groupOf = (lesson) => (lesson.startsWith('RNE') ? 'rne' : lesson.split('.')[0]); // RNE: the class's earlier unit, its own book
+  const TOPICS = { 1: 'Ratios and Rates', 2: 'Proportions and Similarity', 3: 'Percents', 4: 'Probability and Random Sampling', 5: 'Direct Variation', rne: 'Rational Numbers and Equations', le: 'Expressions and Equations' };
+  // Other books in the class, each its own group: RNE came before P&P, LE (Linear Equations) after.
+  const BOOKS = { rne: ['Rational Numbers', 'Rational Numbers & Equations'], le: ['Linear Equations Block 1', 'Linear Equations Block 1'] };
+  const groupOf = (lesson) => (lesson.startsWith('RNE') ? 'rne' : lesson.startsWith('LE') ? 'le' : lesson.split('.')[0]);
   let N = 12;
   // Reviews modeled on the class's exit quizzes (math/quizzes.js): ?quiz=<id> is one quiz twice (new numbers each
   // round), ?test=<block> is every exit quiz of a block in order, like a block test.
@@ -16,7 +18,7 @@
   const test = !quiz && params.get('test') ? params.get('test') : null;
   const plan = quiz ? [...quiz.items, ...quiz.items] : test ? QR.filter((q) => q.group === test).flatMap((q) => q.items) : null;
   if (plan) N = plan.length;
-  const block = quiz ? quiz.group : test ? test : params.get('block') === 'rne' ? 'rne' : String(parseInt(params.get('block'), 10) || 4);
+  const block = quiz ? quiz.group : test ? test : BOOKS[params.get('block')] ? params.get('block') : String(parseInt(params.get('block'), 10) || 4);
   const byLesson = {};
   for (const [kind, v] of Object.entries(P.kinds)) if (groupOf(v.lesson) === block) (byLesson[v.lesson] ||= []).push(kind);
   const allLessons = Object.keys(byLesson).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
@@ -66,7 +68,8 @@
     const form = el('form', 'answer');
     const input = el('input');
     input.autocomplete = 'off';
-    input.placeholder = p.choice ? 'yes or no' : 'Your answer';
+    const opts = p.options || ['yes', 'no'], NAMES = { no: p.options ? 'No solution' : 'No', one: 'One solution', infinitely: 'Infinitely many' };
+    input.placeholder = p.choice ? opts.join(' or ') : 'Your answer';
     input.setAttribute('aria-label', `Your answer to ${k + 1}`);
     input.value = saved[k]?.a || '';
     const check = el('button', '', 'Check');
@@ -74,7 +77,7 @@
     const result = el('div', 'answer-result');
     result.setAttribute('aria-live', 'polite');
     form.append(input);
-    if (p.choice) for (const yn of ['yes', 'no']) { const b = el('button', 'practice-yn', yn[0].toUpperCase() + yn.slice(1)); b.type = 'button'; b.addEventListener('click', () => { input.value = yn; form.requestSubmit(); }); form.append(b); }
+    if (p.choice) for (const yn of opts) { const b = el('button', 'practice-yn', NAMES[yn] || yn[0].toUpperCase() + yn.slice(1)); b.type = 'button'; b.addEventListener('click', () => { input.value = yn; form.requestSubmit(); }); form.append(b); }
     form.append(check, result);
     const show = (ok) => { form.classList.toggle('right', ok); form.classList.toggle('wrong', !ok); result.replaceChildren(el('b', '', ok ? '✓ Right! ' : '✗ Not yet. '), ok ? '' : 'Try again, or use Hint or Step by step.'); };
     if (saved[k]?.ok != null) show(saved[k].ok);
@@ -82,7 +85,7 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const ok = P.check(p, input.value);
-      if (ok == null) { result.textContent = p.choice ? 'Answer yes or no.' : 'I can’t read that as a number yet. Try something like 3/10, 0.3, (2, −5) or y = 3x.'; return; }
+      if (ok == null) { result.textContent = p.choice ? `Answer ${opts.join(' or ')}.` : 'I can’t read that as a number yet. Try something like 3/10, 0.3, (2, −5) or y = 3x.'; return; }
       saved[k] = { a: input.value, ok };
       store(); showScore(); show(ok);
     });
@@ -107,12 +110,12 @@
   function render() {
     load();
     const ps = problems();
-    const where = block === 'rne' ? 'Rational Numbers' : `Block ${block}`;
+    const where = BOOKS[block]?.[0] || `Block ${block}`, full = BOOKS[block]?.[1] || `Block ${block}`;
     const name = quiz ? `Review: ${quiz.title} · Form ${seed}` : test ? `${where} test review · Form ${seed}` : `${where} Practice · Form ${seed}`;
     document.title = name;
     document.getElementById('formName').textContent = `Form ${seed}`;
     document.getElementById('formTag').textContent = `Form ${seed}`;
-    document.getElementById('title').textContent = quiz ? `Review: ${quiz.title}` : test ? `${block === 'rne' ? 'Rational Numbers & Equations' : `Block ${block}`} test review ~ every exit quiz` : `${block === 'rne' ? 'Rational Numbers & Equations' : `Block ${block}`} Practice ~ ${TOPICS[block] || ''}${lessons.length < allLessons.length ? ` (Lessons ${lessons.join(', ')})` : ''}`;
+    document.getElementById('title').textContent = quiz ? `Review: ${quiz.title}` : test ? `${full} test review ~ every exit quiz` : `${full} Practice ~ ${TOPICS[block] || ''}${lessons.length < allLessons.length ? ` (Lessons ${lessons.join(', ')})` : ''}`;
     const els = ps.map(problemEl);
     if (quiz) els.splice(quiz.items.length, 0, Object.assign(el('h2', 'gen-round', 'Round 2: the same kinds of questions, new numbers'), {}));
     if (test) { let k = 0; for (const q of QR.filter((x) => x.group === test)) { els.splice(k, 0, el('h2', 'gen-round', q.title)); k += q.items.length + 1; } }

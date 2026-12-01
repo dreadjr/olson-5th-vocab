@@ -4,6 +4,15 @@
 // (see math/practice.js: e.g. mult-rational 0 = decimals, 2 = fractions, 3 = mixed numbers).
 // Questions that can't be generated (naming parts of a picture, writing an explanation) are left out.
 globalThis.QuizReviews = [
+  // Linear Equations Block 1: no class quizzes yet, so these follow the book (lesson examples and the Block 1 Review
+  // worksheet) instead. ?test=le runs them all, about as many questions per lesson as the Block 1 Review has.
+  { id: 'le-1.1', group: 'le', title: 'LE 1.1 Order of Operations', items: [['le-order', 0], ['le-order', 1], ['le-order', 2]] },
+  { id: 'le-1.2', group: 'le', title: 'LE 1.2 Evaluating Expressions', items: [['le-evaluate', 0], ['le-evaluate', 1], ['le-evaluate', 2]] },
+  { id: 'le-1.3', group: 'le', title: 'LE 1.3 The Distributive Property', items: [['le-simplify', 0], ['le-simplify', 1], ['le-simplify', 2]] },
+  { id: 'le-1.4', group: 'le', title: 'LE 1.4 Solving One-Step Equations', items: [['le-one-step', 1], ['le-one-step', 2], ['le-one-step', 3], ['le-one-step', 4]] },
+  { id: 'le-1.5', group: 'le', title: 'LE 1.5 Solving Two-Step Equations', items: [['le-two-step', 0], ['le-two-step', 1], ['le-two-step', 2], ['le-two-step', 3]] },
+  { id: 'le-1.6', group: 'le', title: 'LE 1.6 Solving Multi-Step Equations', items: [['le-multi', 0], ['le-multi', 1], ['le-multi', 2], ['le-multi', 3]] },
+  { id: 'le-1.7', group: 'le', title: 'LE 1.7 Solutions to Linear Equations', items: [['le-solutions'], ['le-solutions'], ['le-solutions'], ['le-solutions']] },
   { id: 'rne-2', group: 'rne', title: 'RNE Block 2 Add and Subtract Integers Quiz', items: [['int-add'], ['int-add'], ['int-add'], ['int-add']] },
   { id: 'rne-3.5', group: 'rne', title: 'Multiply RN / RNE 3.5 Exit Quiz', items: [['mult-rational', 0], ['mult-rational', 2], ['mult-rational', 3], ['mult-rational', 0]] },
   { id: 'rne-3.6', group: 'rne', title: 'Divide RN / RNE 3.6 Exit Quiz', items: [['div-rational', 2], ['div-rational', 0], ['div-rational', 2], ['div-rational', 0]] },

@@ -412,6 +412,97 @@
       const sgn = (v) => (v < 0 ? `− ${-v}` : `+ ${v}`);
       return { q: `Solve: ${a}x ${sgn(b)} = ${c}x ${sgn(d)}`, answer: String(x), hint: `Get the x terms on one side: subtract ${c}x from both sides.`, steps: [`${a}x − ${c}x ${sgn(b)} = ${d}, so ${a - c}x ${sgn(b)} = ${d}.`, `${a - c}x = ${d - b}.`, `x = ${x}. Check: ${a}(${x}) ${sgn(b)} = ${a * x + b} and ${c}(${x}) ${sgn(d)} = ${c * x + d} ✓`] };
     } },
+    // ---- Core Focus on Linear Equations, Block 1 (Expressions and Equations), modeled on the lesson examples and the
+    // Block 1 Review. No class exit quizzes for this book yet.
+    ...(() => {
+      const sg = (v) => (v < 0 ? `− ${-v}` : `+ ${v}`); // "+ 3" / "− 3" after a term
+      const tx = (c, v = 'x') => (c === 1 ? v : c === -1 ? `−${v}` : `${c < 0 ? '−' : ''}${Math.abs(c)}${v}`); // 1x -> x
+      const ex = (c, k, v = 'x') => (c ? `${tx(c, v)}${k ? ` ${sg(k)}` : ''}` : String(k)); // cx + k
+      const neg = (v) => (v < 0 ? `(${v})` : String(v));
+      const nz = (t, a, b) => { let v; do v = t.int(a, b); while (!v); return v; };
+      const solve = (a, b, c, d) => [`Get the x terms on one side and the numbers on the other.`, `${tx(a - c)} = ${d - b}.`, `x = ${(d - b) / (a - c)}.`];
+      return {
+        'le-order': { label: 'Order of operations', lesson: 'LE 1.1', make(t) {
+          return t.pick([
+            () => { const a = t.int(2, 20), b = t.int(2, 6), c = t.int(-6, 9), d = nz(t, -8, 8), r = a + b * (c - d);
+              return { q: `Find the value: ${a} + ${b}(${c} − ${neg(d)})`, answer: String(r), hint: 'Parentheses first, then multiply, then add.', steps: [`${c} − ${neg(d)} = ${c - d}.`, `${b} · ${neg(c - d)} = ${b * (c - d)}.`, `${a} + ${neg(b * (c - d))} = ${r}.`] }; },
+            () => { const a = t.int(2, 6), b = t.int(2, 6), c = t.int(2, 9), d = t.int(1, 20), r = a * a - b * c + d;
+              return { q: `Find the value: ${a}² − ${b} · ${c} + ${d}`, answer: String(r), hint: 'Exponents first, then multiply, then add and subtract from left to right.', steps: [`${a}² = ${a * a}.`, `${b} · ${c} = ${b * c}.`, `${a * a} − ${b * c} + ${d} = ${r}.`] }; },
+            () => { const c = t.int(2, 6), k = t.int(2, 9), a = t.int(1, c * k - 1), b = c * k - a, d = t.int(2, 5), e = t.int(-4, 6), r = k - d * e;
+              return { q: `Find the value: (${a} + ${b}) ÷ ${c} − ${d} · ${neg(e)}`, answer: String(r), hint: 'Parentheses, then divide and multiply from left to right, then subtract.', steps: [`${a} + ${b} = ${a + b}.`, `${a + b} ÷ ${c} = ${k} and ${d} · ${neg(e)} = ${d * e}.`, `${k} − ${neg(d * e)} = ${r}.`] }; },
+          ])();
+        } },
+        'le-evaluate': { label: 'Evaluating expressions', lesson: 'LE 1.2', make(t) {
+          return t.pick([
+            () => { const a = t.int(2, 4), x = nz(t, -5, 5), b = t.int(2, 6), y = t.int(-5, 6), r = a * x * x - b * y;
+              return { q: `What is the value of ${a}x² − ${b}y when x = ${x} and y = ${y}?`, answer: String(r), hint: `Put ${neg(x)} in for x and ${neg(y)} in for y. Square first, then multiply.`, steps: [`${a}(${x})² − ${b}(${y}).`, `${a} · ${x * x} − ${neg(b * y)}.`, `${a * x * x} − ${neg(b * y)} = ${r}.`] }; },
+            () => { const y = nz(t, -5, 6), q = t.int(-4, 6), x = q * y - t.int(1, 9), s = x + (q * y - x), k = t.int(1, 9), add = q * y - x, r = q - k;
+              return { q: `What is the value of (${add} + x) ÷ y − ${k} when x = ${x} and y = ${y}?`, answer: String(r), hint: 'Put the numbers in, then do the top (inside the parentheses) first.', steps: [`(${add} + ${neg(x)}) ÷ ${neg(y)} − ${k}.`, `${s} ÷ ${neg(y)} = ${q}.`, `${q} − ${k} = ${r}.`] }; },
+            () => { const m = t.int(2, 9), b = t.int(-10, 15), x = t.int(-6, 8), r = m * x + b;
+              return { q: `Evaluate ${ex(m, b)} when x = ${x}.`, answer: String(r), hint: `Replace x with ${neg(x)}, multiply, then add.`, steps: [`${m}(${x}) ${sg(b)}.`, `${m * x} ${sg(b)} = ${r}.`] }; },
+          ])();
+        } },
+        'le-simplify': { label: 'The distributive property and like terms', lesson: 'LE 1.3', make(t) {
+          return t.pick([
+            () => { const a = nz(t, -7, 9), b = nz(t, -9, 9), c = nz(t, -12, 15), x = a, k = a * b + c;
+              return { q: `Simplify: ${a}(x ${sg(b)}) ${sg(c)}`, answer: ex(x, k), form: 'expr', hint: `Distribute ${a} to both terms in the parentheses, then combine the numbers.`, steps: [`${a} · x = ${tx(a)} and ${a} · ${neg(b)} = ${a * b}.`, `${tx(a)} ${sg(a * b)} ${sg(c)}.`, `= ${ex(x, k)}.`] }; },
+            () => { const a = t.int(2, 6), b = nz(t, -6, 6), c = t.int(2, 5) * t.pick([-1, 1]), d = nz(t, -6, 6), X = a + c, k = a * b + c * d;
+              return { q: `Simplify: ${a}(x ${sg(b)}) ${c < 0 ? '−' : '+'} ${Math.abs(c)}(x ${sg(d)})`, answer: ex(X, k), form: 'expr', hint: 'Distribute both, then combine the x terms and the numbers.', steps: [`${a}x ${sg(a * b)} ${sg(c)}x ${sg(c * d)}.`, `x terms: ${a} ${sg(c)} = ${X}. Numbers: ${a * b} ${sg(c * d)} = ${k}.`, `= ${ex(X, k)}.`] }; },
+            () => { const cs = [t.int(2, 9), nz(t, -6, 8), nz(t, -9, 9)], k = nz(t, -9, 9), X = cs.reduce((s, v) => s + v, 0);
+              return { q: `Combine like terms: ${tx(cs[0])} ${sg(cs[1])}x ${sg(k)} ${sg(cs[2])}x`, answer: ex(X, k), form: 'expr', hint: 'Add the x terms together; the number stays.', steps: [`x terms: ${cs[0]} ${sg(cs[1])} ${sg(cs[2])} = ${X}.`, `= ${ex(X, k)}.`] }; },
+          ])();
+        } },
+        'le-one-step': { label: 'One-step equations', lesson: 'LE 1.4', make(t) {
+          return t.pick([
+            () => { const x = t.int(-15, 20), a = nz(t, -12, 15); return { q: `Solve: x ${sg(a)} = ${x + a}`, answer: String(x), hint: `Undo ${a < 0 ? 'subtracting' : 'adding'} ${Math.abs(a)}: ${a < 0 ? 'add' : 'subtract'} ${Math.abs(a)} on both sides.`, steps: [`x ${sg(a)} ${a < 0 ? '+' : '−'} ${Math.abs(a)} = ${x + a} ${a < 0 ? '+' : '−'} ${Math.abs(a)}.`, `x = ${x}.`] }; },
+            () => { const x = t.int(-9, 12), a = t.int(2, 9) * t.pick([-1, 1]); return { q: `Solve: ${a}x = ${a * x}`, answer: String(x), hint: `Divide both sides by ${a}.`, steps: [`${a}x ÷ ${neg(a)} = ${a * x} ÷ ${neg(a)}.`, `x = ${x}.`] }; },
+            () => { const k = t.int(-9, 9) || 4, a = t.int(2, 8), x = a * k; return { q: `Solve: x/${a} = ${k}`, answer: String(x), hint: `Multiply both sides by ${a}.`, steps: [`x = ${k} · ${a}.`, `x = ${x}.`] }; },
+            () => { const x = num(t.int(-50, 80) / 10), a = num(t.int(11, 95) / 10), r = num(Number(x) + Number(a)); return { q: `Solve: x + ${a} = ${r}`, answer: x, hint: `Subtract ${a} from both sides. Line up the decimal points.`, steps: [`x = ${r} − ${a}.`, `x = ${x}.`] }; },
+            () => { const d = t.pick([3, 4, 5]), n = t.int(1, d - 1), k = t.int(1, 6) * n, x = (k * d) / n; return gcd(n, d) !== 1 ? { q: `Solve: x/${d} = ${k}`, answer: String(k * d), hint: `Multiply both sides by ${d}.`, steps: [`x = ${k} · ${d}.`, `x = ${k * d}.`] } : { q: `Solve: (${n}/${d})x = ${k}`, answer: String(x), hint: `Multiply both sides by the reciprocal, ${d}/${n}.`, steps: [`x = ${k} · ${d}/${n}.`, `x = ${k * d}/${n} = ${x}.`] }; },
+          ])();
+        } },
+        'le-two-step': { label: 'Two-step equations', lesson: 'LE 1.5', make(t) {
+          const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+          return t.pick([
+            () => { const x = t.int(-10, 15), b = nz(t, -15, 15); let a; do a = nz(t, -9, 12); while (Math.abs(a) === 1); const c = a * x + b;
+              return t.int(0, 1) ? { q: `Solve: ${ex(a, b)} = ${c}`, answer: String(x), hint: `Undo the ${b < 0 ? 'subtraction' : 'addition'} first, then the multiplication.`, steps: [`${b < 0 ? 'Add' : 'Subtract'} ${Math.abs(b)} on both sides: ${tx(a)} = ${c - b}.`, `Divide both sides by ${a}: x = ${x}.`, `Check: ${a}${neg(x)} ${sg(b)} = ${c} ✓`] }
+                : { q: `Solve: ${c} = ${b} ${a < 0 ? '−' : '+'} ${Math.abs(a)}x`, answer: String(x), hint: `Undo the ${b} first, then divide.`, steps: [`${b < 0 ? 'Add' : 'Subtract'} ${Math.abs(b)} on both sides: ${c - b} = ${tx(a)}.`, `Divide both sides by ${a}: x = ${x}.`] }; },
+            () => { const a = t.int(2, 6), k = t.int(-6, 9), x = a * k, b = nz(t, -12, 12), c = k + b;
+              return { q: `Solve: x/${a} ${sg(b)} = ${c}`, answer: String(x), hint: `${b < 0 ? 'Add' : 'Subtract'} ${Math.abs(b)} first, then multiply by ${a}.`, steps: [`x/${a} = ${c - b}.`, `x = ${c - b} · ${a} = ${x}.`] }; },
+            () => { const n = t.int(2, 9), a = t.int(2, 6), b = t.int(1, 12), x = t.int(-5, 12); const kind = t.int(0, 2);
+              if (kind === 0) return { q: `Write and solve an equation: ${words[b][0].toUpperCase() + words[b].slice(1)} more than ${a === 2 ? 'twice' : `${words[a]} times`} a number is ${a * x + b}. What is the number?`, answer: String(x), hint: `${a}x + ${b} = ${a * x + b}.`, steps: [`${a}x + ${b} = ${a * x + b}.`, `${a}x = ${a * x}.`, `x = ${x}.`] };
+              if (kind === 1) return { q: `Write and solve an equation: ${words[b][0].toUpperCase() + words[b].slice(1)} decreased by ${words[a]} times a number is ${b - a * x}. What is the number?`, answer: String(x), hint: `${b} − ${a}x = ${b - a * x}.`, steps: [`${b} − ${a}x = ${b - a * x}.`, `−${a}x = ${-a * x}.`, `x = ${x}.`] };
+              const q = t.int(-4, 8), y = q * a; return { q: `Write and solve an equation: ${words[n][0].toUpperCase() + words[n].slice(1)} less than the quotient of a number and ${a} is ${q - n}. What is the number?`, answer: String(y), hint: `x/${a} − ${n} = ${q - n}.`, steps: [`x/${a} − ${n} = ${q - n}.`, `x/${a} = ${q}.`, `x = ${y}.`] }; },
+            () => { const start = t.pick([15, 20, 25, 30, 40, 50]), per = t.int(2, 9), m = t.int(3, 12), total = start + per * m;
+              return { q: `Barry starts with $${start} in his piggy bank and adds $${per} at the end of each month. After how many months will he have $${total}?`, answer: String(m), hint: `${start} + ${per}m = ${total}.`, steps: [`${start} + ${per}m = ${total}.`, `${per}m = ${total - start}.`, `m = ${m} months.`] }; },
+          ])();
+        } },
+        'le-multi': { label: 'Multi-step equations', lesson: 'LE 1.6', make(t) {
+          return t.pick([
+            () => { const x = t.int(-6, 10), a = t.int(2, 6) * t.pick([1, 1, -1]), b = t.int(2, 4), c = nz(t, -9, 9), d = a * (b * x + c);
+              return { q: `Solve: ${a}(${b}x ${sg(c)}) = ${d}`, answer: String(x), hint: `Distribute ${a} first (or divide both sides by ${a}).`, steps: [`${a * b}x ${sg(a * c)} = ${d}.`, `${a * b}x = ${d - a * c}.`, `x = ${x}.`] }; },
+            () => { const x = t.int(-8, 10); let a, c; do { a = nz(t, -6, 10); c = nz(t, -6, 10); } while (a === c); const b = t.int(-15, 15), d = (a - c) * x + b;
+              return { q: `Solve: ${ex(a, b)} = ${ex(c, d)}`, answer: String(x), hint: `Move the x terms to one side: ${c < 0 ? 'add' : 'subtract'} ${tx(Math.abs(c))} on both sides.`, steps: [...solve(a, b, c, d).slice(1), `Check: ${a}${neg(x)} ${sg(b)} = ${a * x + b} and ${c}${neg(x)} ${sg(d)} = ${c * x + d} ✓`] }; },
+            () => { const x = t.int(-6, 8); let a, c, b, d; do { a = t.int(2, 6); c = t.int(-5, 5) || -2; b = t.int(-9, 9); d = t.int(-15, 15); } while (a === c || !b || !d || a * (x + b) !== c * (x + d));
+              return { q: `Solve: ${a}(x ${sg(b)}) = ${c}(x ${sg(d)})`, answer: String(x), hint: 'Distribute on both sides, then get the x terms together.', steps: [`${ex(a, a * b)} = ${ex(c, c * d)}.`, ...solve(a, a * b, c, c * d).slice(1)] }; },
+            () => { const w = t.int(2, 9), r1 = t.int(3, 10), r2 = t.int(2, 8), s1 = t.int(10, 60), s2 = s1 + (r1 + r2) * w, amt = s1 + r1 * w;
+              return { q: `Drew has $${s1} in savings and adds $${r1} each week. Stacie has $${s2} and takes out $${r2} each week. After how many weeks will they have the same amount?`, answer: String(w), hint: `${s1} + ${r1}w = ${s2} − ${r2}w.`, steps: [`${s1} + ${r1}w = ${s2} − ${r2}w.`, `Add ${r2}w to both sides: ${s1} + ${r1 + r2}w = ${s2}.`, `${r1 + r2}w = ${s2 - s1}, so w = ${w} weeks (both have $${amt}).`] }; },
+          ])();
+        } },
+        'le-solutions': { label: 'How many solutions', lesson: 'LE 1.7', make(t) {
+          const k = t.int(2, 6), m = nz(t, -6, 6); let n = nz(t, -9, 9); if (k * m + n === 0) n += n > 0 ? 1 : -1; const A = k, B = k * m + n; // left side k(x + m) + n = Ax + B
+          const type = t.pick(['one', 'no', 'infinitely']);
+          let C = A, D = B, x = null;
+          if (type === 'no') D = B + nz(t, -8, 8);
+          if (type === 'one') { x = t.int(-6, 8); do C = nz(t, -4, 9); while (C === A); D = (A - C) * x + B; }
+          const p = t.int(1, Math.max(1, Math.abs(C) - 1)) * (C < 0 ? -1 : 1), right = C === p ? ex(C, D) : `${tx(p)}${D ? ` ${sg(D)}` : ''} ${C - p < 0 ? '−' : '+'} ${tx(Math.abs(C - p))}`; // split the x term on the right
+          const left = `${k}(x ${sg(m)}) ${sg(n)}`, end = type === 'one' ? `x = ${x}` : type === 'no' ? `${B} = ${D}, which is false` : `${B} = ${B}, which is always true`;
+          return { q: `Solve ${left} = ${right}. Does it have one solution, no solution or infinitely many solutions?`, choice: type, options: ['one', 'no', 'infinitely'],
+            hint: 'Simplify each side. If the x terms cancel, look at what is left: a false statement means no solution, a true one means infinitely many.',
+            steps: [`Left: ${ex(A, B)}. Right: ${ex(C, D)}.`, type === 'one' ? `The x terms are different, so solve: ${tx(A - C)} = ${D - B}.` : `Subtract ${tx(A)} from both sides: the x terms cancel.`, `${end}: ${type === 'one' ? 'one solution' : type === 'no' ? 'no solution' : 'infinitely many solutions'}.`] };
+        } },
+      };
+    })(),
   };
 
   // Which template fits a question, from its skill name in help.json (null = no generated practice, e.g. explain-why questions).
@@ -439,6 +530,7 @@
   function check(p, typed) {
     if (!String(typed ?? '').trim()) return null;
     if (p.choice) {
+      typed = String(typed).replace(/\bnone\b/i, 'no').replace(/\binfinite\b/i, 'infinitely'); // how-many-solutions answers
       const opts = p.options || ['yes', 'no'], said = opts.filter((o) => new RegExp(`\\b${o}\\b`, 'i').test(typed));
       return said.length === 1 ? said[0] === p.choice : null;
     }
