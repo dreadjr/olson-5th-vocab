@@ -87,7 +87,7 @@ const reviews = existsSync(MATH) ? readdirSync(MATH)
     if (!m) throw new Error(`math/${slug}/index.html is missing <meta name="review" content='{...}'>`);
     return { slug, ...JSON.parse(m[1]) };
   })
-  .sort((a, b) => a.block - b.block || a.form.localeCompare(b.form)) : [];
+  .sort((a, b) => String(a.block).localeCompare(String(b.block), undefined, { numeric: true }) || a.form.localeCompare(b.form)) : [];
 if (reviews.length) {
   cpSync(MATH, join(DIST, 'math'), { recursive: true });
   // Blocks with practice templates (math/practice.js) get a "New practice form" link (math/gen/).
@@ -100,21 +100,22 @@ if (reviews.length) {
     return qs.length ? `<p class="quiz-links">${group === 'le' ? 'Lesson reviews' : 'Exit quiz reviews'}: ${qs.map((q) => `<a href="gen/?quiz=${q.id}">${esc(q.id.replace(/^(rne|le)-/, ''))}</a>`).join(' · ')} · <a href="gen/?test=${group}"><b>Block test review</b></a></p>` : '';
   };
   const genBlocks = new Set(Object.values(globalThis.Practice.kinds).map((k) => (k.lesson.startsWith('RNE') ? 'rne' : k.lesson.startsWith('LE') ? 'le' : k.lesson.split('.')[0])));
-  const groups = [...new Set(reviews.map(r => r.block))].map(block => {
-    const rs = reviews.filter(r => r.block === block);
-    const lis = rs.map(r => {
+  const formList = (rs) => `<ul>${rs.map(r => {
       const pdf = existsSync(join(MATH, 'pdf', `${r.slug}.pdf`));
       return `<li><b>Form ${esc(r.form)}</b><span class="links"><a class="primary" href="${esc(r.slug)}/">Practice</a>`
         + (pdf ? `<a href="pdf/${esc(r.slug)}.pdf" download aria-label="Form ${esc(r.form)} test PDF">Test</a><a href="pdf/${esc(r.slug)}-key.pdf" download aria-label="Form ${esc(r.form)} answer key PDF">Key</a>` : '')
         + `</span></li>`;
-    }).join('');
+    }).join('')}</ul>`;
+  // Proportions & Probability blocks 1–5; Linear Equations forms (block "le") go under their own heading below.
+  const groups = [...new Set(reviews.map(r => r.block))].filter(b => b !== 'le').map(block => {
+    const rs = reviews.filter(r => r.block === block);
     const gen = genBlocks.has(String(block)) ? `<a class="gen-link" href="gen/?block=${block}">New practice form →</a>` : '';
-    return `<h2>Block ${block}<small>${esc(rs[0].topic)}</small>${gen}</h2>${quizLinks(String(block))}<ul>${lis}</ul>`;
+    return `<h2>Block ${block}<small>${esc(rs[0].topic)}</small>${gen}</h2>${quizLinks(String(block))}${formList(rs)}`;
   }).join('\n  ');
   // Rational Numbers & Equations (the class's unit before this book): practice forms only, no reviews.
   const rne = genBlocks.has('rne') ? `\n  <h2>Rational Numbers and Equations<small>Integers, multiplying and dividing rational numbers, solving equations</small><a class="gen-link" href="gen/?block=rne">New practice form →</a></h2>${quizLinks('rne')}` : '';
   // Linear Equations (the class's current book) goes first.
-  const le = genBlocks.has('le') ? `<h2>Linear Equations, Block 1<small>Expressions and equations: order of operations through how many solutions</small><a class="gen-link" href="gen/?block=le">New practice form →</a></h2>${quizLinks('le')}\n  ` : '';
+  const le = genBlocks.has('le') ? `<h2>Linear Equations, Block 1<small>Expressions and equations: order of operations through inequalities</small><a class="gen-link" href="gen/?block=le">New practice form →</a></h2>${quizLinks('le')}${formList(reviews.filter(r => r.block === 'le'))}\n  ` : '';
   writeFileSync(join(DIST, 'math', 'index.html'), fill(MATH_INDEX, { '{{REVIEW_GROUPS}}': le + groups + rne }));
 }
 

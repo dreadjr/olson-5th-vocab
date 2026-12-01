@@ -13,6 +13,7 @@ globalThis.QuizReviews = [
   { id: 'le-1.5', group: 'le', title: 'LE 1.5 Solving Two-Step Equations', items: [['le-two-step', 0], ['le-two-step', 1], ['le-two-step', 2], ['le-two-step', 3]] },
   { id: 'le-1.6', group: 'le', title: 'LE 1.6 Solving Multi-Step Equations', items: [['le-multi', 0], ['le-multi', 1], ['le-multi', 2], ['le-multi', 3]] },
   { id: 'le-1.7', group: 'le', title: 'LE 1.7 Solutions to Linear Equations', items: [['le-solutions'], ['le-solutions'], ['le-solutions'], ['le-solutions']] },
+  { id: 'le-1.8', group: 'le', title: 'LE 1.8 Linear Inequalities in One Variable', items: [['le-inequality'], ['le-inequality'], ['le-inequality']] },
   { id: 'rne-2', group: 'rne', title: 'RNE Block 2 Add and Subtract Integers Quiz', items: [['int-add'], ['int-add'], ['int-add'], ['int-add']] },
   { id: 'rne-3.5', group: 'rne', title: 'Multiply RN / RNE 3.5 Exit Quiz', items: [['mult-rational', 0], ['mult-rational', 2], ['mult-rational', 3], ['mult-rational', 0]] },
   { id: 'rne-3.6', group: 'rne', title: 'Divide RN / RNE 3.6 Exit Quiz', items: [['div-rational', 2], ['div-rational', 0], ['div-rational', 2], ['div-rational', 0]] },

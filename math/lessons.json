@@ -421,5 +421,234 @@
     "url": "https://www.corefocusonmath.com/classrooms/mod/url/view.php?id=18154"
    }
   ]
+ },
+ "LE 1.1": {
+  "title": "Order of Operations",
+  "links": [
+   {
+    "label": "Student text",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15045"
+   },
+   {
+    "label": "Slides",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=17683"
+   },
+   {
+    "label": "Video",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15047"
+   },
+   {
+    "label": "Worksheet",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15048"
+   },
+   {
+    "label": "IXL: Simplify expressions involving integrs and absolute values",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/url/view.php?id=18201"
+   }
+  ]
+ },
+ "LE 1.2": {
+  "title": "Evaluating Expressions",
+  "links": [
+   {
+    "label": "Student text",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15057"
+   },
+   {
+    "label": "Slides",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=17686"
+   },
+   {
+    "label": "Video",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15059"
+   },
+   {
+    "label": "Worksheet",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15060"
+   },
+   {
+    "label": "IXL: Evaluate variable expressions",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/url/view.php?id=18202"
+   },
+   {
+    "label": "IXL: Evaluate variable expressions with division",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/url/view.php?id=18203"
+   }
+  ]
+ },
+ "LE 1.3": {
+  "title": "The Distributive Property",
+  "links": [
+   {
+    "label": "Student text",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15069"
+   },
+   {
+    "label": "Slides",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=17688"
+   },
+   {
+    "label": "Video",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15071"
+   },
+   {
+    "label": "Worksheet",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15073"
+   },
+   {
+    "label": "IXL: Simplify expressions involving like terms and the Distributive Property",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/url/view.php?id=18204"
+   }
+  ]
+ },
+ "LE 1.4": {
+  "title": "Solving One-Step Equations",
+  "links": [
+   {
+    "label": "Student text",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15081"
+   },
+   {
+    "label": "Slides",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=17690"
+   },
+   {
+    "label": "Video",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15083"
+   },
+   {
+    "label": "Worksheet",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15084"
+   },
+   {
+    "label": "IXL: Solve one-step equations with whole numbers",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/url/view.php?id=18205"
+   },
+   {
+    "label": "IXL: Solve one-step equations involving decimals, fractions and mixed numbers",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/url/view.php?id=18206"
+   }
+  ]
+ },
+ "LE 1.5": {
+  "title": "Solving Two-Step Equations",
+  "links": [
+   {
+    "label": "Student text",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15093"
+   },
+   {
+    "label": "Slides",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=17692"
+   },
+   {
+    "label": "Video",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15095"
+   },
+   {
+    "label": "Worksheet",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15096"
+   },
+   {
+    "label": "IXL: Solve two-step linear equations",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/url/view.php?id=18207"
+   }
+  ]
+ },
+ "LE 1.6": {
+  "title": "Solving Multi-Step Equations",
+  "links": [
+   {
+    "label": "Student text",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15105"
+   },
+   {
+    "label": "Slides",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=17694"
+   },
+   {
+    "label": "Video",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15107"
+   },
+   {
+    "label": "Worksheet",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15108"
+   },
+   {
+    "label": "IXL: Solve multi-step equations",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/url/view.php?id=18208"
+   },
+   {
+    "label": "IXL: Solve equations involving like terms",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/url/view.php?id=18209"
+   }
+  ]
+ },
+ "LE 1.7": {
+  "title": "Solutions to Linear Equations",
+  "links": [
+   {
+    "label": "Student text",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15117"
+   },
+   {
+    "label": "Slides",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=17696"
+   },
+   {
+    "label": "Video",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15119"
+   },
+   {
+    "label": "Worksheet",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15120"
+   },
+   {
+    "label": "IXL: Find the number of solutions to a linear equation",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/url/view.php?id=18210"
+   }
+  ]
+ },
+ "LE 1.8": {
+  "title": "Linear Inequalities in One Variable",
+  "links": [
+   {
+    "label": "Student text",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15129"
+   },
+   {
+    "label": "Slides",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=17698"
+   },
+   {
+    "label": "Video",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15131"
+   },
+   {
+    "label": "Worksheet",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15132"
+   },
+   {
+    "label": "IXL: Graph inequalities",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/url/view.php?id=18211"
+   },
+   {
+    "label": "IXL: Solve two-step linear inequalities",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/url/view.php?id=18212"
+   }
+  ]
+ },
+ "LE Review": {
+  "title": "Block 1 Review ~ Expressions and Equations",
+  "links": [
+   {
+    "label": "Student text",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=15152"
+   },
+   {
+    "label": "Worksheet",
+    "url": "https://www.corefocusonmath.com/classrooms/mod/resource/view.php?id=16543"
+   }
+  ]
  }
 }

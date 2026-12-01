@@ -217,7 +217,8 @@
   document.body.append(fbar);
   // "New practice form" for this block (math/gen/), when the block has practice templates.
   const blockNo = (() => { try { return JSON.parse(document.querySelector('meta[name="review"]')?.content || '{}').block; } catch { return null; } })();
-  if (blockNo && Object.values(window.Practice?.kinds || {}).some((k) => k.lesson.split('.')[0] === String(blockNo))) {
+  const groupOf = (l) => (l.startsWith('RNE') ? 'rne' : l.startsWith('LE') ? 'le' : l.split('.')[0]); // same groups as gen.js
+  if (blockNo && Object.values(window.Practice?.kinds || {}).some((k) => groupOf(k.lesson) === String(blockNo))) {
     const a = el('a', 'gen-link', 'New practice form');
     a.href = `../gen/?block=${blockNo}`;
     document.querySelector('.toolbar > span')?.append(' · ', a);
@@ -226,8 +227,8 @@
   const reviews = (window.QuizReviews || []).filter((q) => q.group === String(blockNo));
   if (reviews.length) {
     const bar = el('div', 'quiz-bar');
-    bar.append('Exit quiz reviews: ');
-    reviews.forEach((q, k) => { const a = el('a', '', q.id); a.href = `../gen/?quiz=${q.id}`; a.title = `Review: ${q.title}`; bar.append(k ? ' · ' : '', a); });
+    bar.append(blockNo === 'le' ? 'Lesson reviews: ' : 'Exit quiz reviews: ');
+    reviews.forEach((q, k) => { const a = el('a', '', q.id.replace(/^(rne|le)-/, '')); a.href = `../gen/?quiz=${q.id}`; a.title = `Review: ${q.title}`; bar.append(k ? ' · ' : '', a); });
     const t = el('a', '', 'Block test review');
     t.href = `../gen/?test=${blockNo}`;
     bar.append(' · ', t);
@@ -242,10 +243,10 @@
   function lessonRange(ns) {
     const out = [];
     for (const n of ns) {
-      const last = out.at(-1), [b, l] = n.split('.').map(Number);
+      const m = n.match(/^(.*?)(\d+)$/), b = m[1], l = +m[2], last = out.at(-1); // "4.5" or "LE 1.5": prefix "4." / "LE 1.".
       if (last && last.b === b && last.to + 1 === l) last.to = l; else out.push({ b, from: l, to: l });
     }
-    return out.map((r) => r.from === r.to ? `${r.b}.${r.from}` : `${r.b}.${r.from}–${r.b}.${r.to}`).join(', ');
+    return out.map((r) => r.from === r.to ? `${r.b}${r.from}` : `${r.b}${r.from}–${r.b}${r.to}`).join(', ');
   }
 
   function showLesson(n) {

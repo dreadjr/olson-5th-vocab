@@ -29,6 +29,13 @@ test('how many solutions: the ways people write it', () => {
   assert.equal(Practice.check({ ...p, choice: 'infinitely' }, 'Infinitely many'), true);
 });
 
+test('inequalities as people write them', () => {
+  const p = { answer: 'x ≥ -3', form: 'ineq' };
+  for (const typed of ['x >= -3', 'x≥−3', '-3 <= x']) assert.equal(Practice.check(p, typed), true, typed);
+  for (const typed of ['x <= -3', 'x > -3', 'x >= 3']) assert.equal(Practice.check(p, typed), false, typed);
+  assert.equal(Practice.check(p, '-3'), null);
+});
+
 test('same seed, same problem', () => {
   assert.deepEqual(Practice.make('no-repeat', 7), Practice.make('no-repeat', 7));
 });

@@ -501,12 +501,23 @@
             hint: 'Simplify each side. If the x terms cancel, look at what is left: a false statement means no solution, a true one means infinitely many.',
             steps: [`Left: ${ex(A, B)}. Right: ${ex(C, D)}.`, type === 'one' ? `The x terms are different, so solve: ${tx(A - C)} = ${D - B}.` : `Subtract ${tx(A)} from both sides: the x terms cancel.`, `${end}: ${type === 'one' ? 'one solution' : type === 'no' ? 'no solution' : 'infinitely many solutions'}.`] };
         } },
+        'le-inequality': { label: 'Solving inequalities', lesson: 'LE 1.8', make(t) {
+          const x = t.int(-6, 9), b = nz(t, -12, 12), op = t.pick(['<', '>', '≤', '≥']); let a; do a = nz(t, -6, 7); while (Math.abs(a) === 1);
+          const flip = { '<': '>', '>': '<', '≤': '≥', '≥': '≤' }, end = a < 0 ? flip[op] : op;
+          return { q: `Solve the inequality: ${ex(a, b)} ${op} ${a * x + b}`, answer: `x ${end} ${x}`, form: 'ineq',
+            hint: a < 0 ? `Solve it like an equation, but dividing by a negative number (${a}) flips the inequality sign.` : 'Solve it like an equation: undo the adding or subtracting, then divide.',
+            steps: [`${b < 0 ? 'Add' : 'Subtract'} ${Math.abs(b)} on both sides: ${tx(a)} ${op} ${a * x}.`, `Divide both sides by ${a}${a < 0 ? ' and flip the sign' : ''}: x ${end} ${x}.`, `The graph has ${op === '<' || op === '>' ? 'an open' : 'a closed'} circle at ${x} and shades ${end === '<' || end === '≤' ? 'left' : 'right'}.`] };
+        } },
       };
     })(),
   };
 
   // Which template fits a question, from its skill name in help.json (null = no generated practice, e.g. explain-why questions).
   const BY_SKILL = [
+    // Linear Equations (help.json skills on the LE review forms)
+    [/order of operations/i, 'le-order'], [/evaluating expressions/i, 'le-evaluate'], [/distributive property|like terms/i, 'le-simplify'],
+    [/one-step equation/i, 'le-one-step'], [/two-step equation/i, 'le-two-step'], [/multi-step equation|variables on both sides/i, 'le-multi'],
+    [/number of solutions/i, 'le-solutions'], [/inequalit/i, 'le-inequality'],
     [/experimental probability/i, 'exp-prob'], [/capture/i, 'capture'], [/predicting with probability/i, 'predict'],
     [/predicting from a sample/i, 'sample-predict'], [/sector/i, 'sector'], [/probability from a (histogram|pie)/i, 'data-prob'],
     [/no repeats|ordering without/i, 'no-repeat'], [/tree diagram|listing outcomes/i, 'count-outcomes'],
@@ -544,6 +555,12 @@
       const got = ratio(typed), [a, b] = ratio(p.answer);
       if (!got) return null;
       return got[0] * b === got[1] * a && gcd(got[0], got[1]) === 1; // simplest form, as the question asks
+    }
+    if (p.form === 'ineq') { // "x >= 3", "x ≥ 3", "3 <= x"
+      const norm = (u) => u.replace(/[−–]/g, '-').replace(/<=|=</g, '≤').replace(/>=|=>/g, '≥').replace(/\s+/g, '');
+      const flip = { '<': '>', '>': '<', '≤': '≥', '≥': '≤' }, read = (u) => { const v = norm(u); let m = v.match(/^x([<>≤≥])(-?[\d.]+)$/); if (m) return [m[1], +m[2]]; m = v.match(/^(-?[\d.]+)([<>≤≥])x$/); return m ? [flip[m[2]], +m[1]] : null; };
+      const got = read(typed), want = read(p.answer);
+      return got ? got[0] === want[0] && got[1] === want[1] : null;
     }
     if (p.form === 'expr') { // compare as functions of x at a few values
       const at = (e, x) => C().evalLines(e.replace(/[−–]/g, '-').replace(/(\d)\s*x/g, '$1*x').replace(/x/g, `(${x})`))[0];
