@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./form.css"><!-- calculator panel + button styles (math/calc.js); the inline styles below keep the home-page look -->
 <style>
   /* Same look as the Word Works home page, with blue for math. */
   :root{--bg:#F1F5FA; --ink:#1B2430; --text-dim:#56606C; --blue:#245A97; --card:#fff; color-scheme:light;}
@@ -38,6 +39,8 @@
   .links a:hover{background:#E3ECF7;}
   .links a.primary{background:var(--blue);color:#fff;padding:0 16px;margin-left:4px;order:1;}
   :focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+  .calc-mount{margin:14px 2px 0;}
+  .calc-mount .calc-btn{background:var(--blue);color:#fff;}
 </style>
 </head>
 <body>
@@ -51,7 +54,9 @@
     <h1>Math <span>Reviews</span></h1>
     <p>Practice tests for each math block. Do one on screen, or print it out. Check your work with the answer key.</p>
   </div>
+  <div class="calc-mount"></div>
   {{REVIEW_GROUPS}}
 </div>
+<script src="./calc.js"></script>
 </body>
 </html>

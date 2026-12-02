@@ -185,7 +185,38 @@
     const u = unknowns[0], x = solve(L, R, u, env);
     env[u] = env.ans = x;
     const f = format(x, as);
-    return { ...f, text: `${u} = ${f.text}` };
+    const steps = linearSteps(L, R, u, env, x);
+    return { ...f, text: `${u} = ${f.text}`, ...(steps ? { steps } : {}) };
+  }
+
+  // The worked steps for an equation that is linear in u with whole-number x-coefficients (2x+3=15, 6x-13=4x+11,
+  // 2(x-9)=3(x-5)): recover each side's collected form aL·x+bL = aR·x+bR by evaluating at x=0,1,2, then move the
+  // variable terms left, the constants right, and divide. null for reciprocals (x underneath), proportions with a
+  // fractional x-coefficient, floats, or a one-step/no-unique solution — those get no "Show work".
+  function linearSteps(L, R, u, env, x) {
+    const same = (a, b) => (isQ(a) && isQ(b) ? a.n === b.n && a.d === b.d : Math.abs(num(a) - num(b)) <= 1e-9 * Math.max(1, Math.abs(num(a))));
+    const at = (toks, v) => { try { return parse(toks, { ...env, [u]: Q(v) }); } catch { return null; } };
+    const pts = [[L, 0n], [L, 1n], [L, 2n], [R, 0n], [R, 1n], [R, 2n]].map(([t, v]) => at(t, v));
+    if (pts.some((p) => !p || !isQ(p))) return null;
+    const [L0, L1, L2, R0, R1, R2] = pts;
+    const lin = (p0, p1, p2) => same(add(p0, mul(Q(2n), sub(p1, p0))), p2);
+    if (!lin(L0, L1, L2) || !lin(R0, R1, R2)) return null;
+    const aL = sub(L1, L0), aR = sub(R1, R0);
+    if (aL.d !== 1n || aR.d !== 1n || num(sub(aL, aR)) === 0) return null;
+    const mag = (v) => format(absv(v)).text;
+    const expr = (a, b) => {
+      let s = '';
+      if (num(a) !== 0) { const c = absv(a); s = (num(a) < 0 ? '−' : '') + (c.n === 1n && c.d === 1n ? '' : mag(a)) + 'x'; }
+      if (num(b) !== 0) s += s ? (num(b) < 0 ? ' − ' : ' + ') + mag(b) : (num(b) < 0 ? '−' : '') + mag(b);
+      return s || '0';
+    };
+    const line = (a, b, c, d, note) => ({ expr: `${expr(a, b)} = ${expr(c, d)}`, note });
+    let al = aL, bl = L0, ar = aR, br = R0;
+    const out = [line(al, bl, ar, br, '')];
+    if (num(ar) !== 0) { const s = ar; al = sub(al, ar); ar = Q(0n); out.push(line(al, bl, ar, br, `${num(s) < 0 ? 'add' : 'subtract'} ${mag(s)}x on both sides`)); }
+    if (num(bl) !== 0) { const s = bl; br = sub(br, bl); bl = Q(0n); out.push(line(al, bl, ar, br, `${num(s) < 0 ? 'add' : 'subtract'} ${mag(s)} on both sides`)); }
+    if (!(al.n === 1n && al.d === 1n)) out.push({ expr: `${u} = ${num(x) < 0 ? '−' : ''}${mag(x)}`, note: `divide both sides by ${num(al) < 0 ? '−' : ''}${mag(al)}` });
+    return out.length >= 2 ? out : null;
   }
 
   // One unknown appearing once, on top (linear) or underneath (reciprocal): fit a line through 3 points and find
@@ -348,6 +379,20 @@
     b.addEventListener('click', () => { navigator.clipboard?.writeText(r.text.replace(/^≈ /, '')).then(() => { b.textContent = 'copied'; setTimeout(() => b.replaceChildren(...stacked(r.text)), 900); }, () => {}); });
     row.append(b);
     if (r.hint) row.append(el('span', 'calc-hint', r.hint));
+    if (r.steps) {
+      const wbtn = el('button', 'calc-work-btn', 'Show work');
+      wbtn.type = 'button';
+      const work = el('ol', 'calc-work');
+      work.hidden = true;
+      for (const s of r.steps) {
+        const li = el('li');
+        li.append(...stacked(s.expr));
+        if (s.note) li.append(el('span', 'calc-work-note', s.note));
+        work.append(li);
+      }
+      wbtn.addEventListener('click', () => { work.hidden = !work.hidden; wbtn.textContent = work.hidden ? 'Show work' : 'Hide work'; });
+      row.append(wbtn, work);
+    }
     return row;
   };
 
@@ -605,7 +650,8 @@
   close.addEventListener('click', () => { set(false); btn.focus(); });
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); btn.focus(); } });
   const toggle = document.getElementById('toggle');
-  toggle ? toggle.before(btn) : document.querySelector('.toolbar')?.append(btn);
+  if (toggle) toggle.before(btn);
+  else (document.querySelector('.toolbar') || document.querySelector('.calc-mount') || document.body).append(btn);
   document.body.append(panel);
   // For math/help.js: math-field answer boxes share the loader and the text conversions.
   Object.assign(Calc, { loadMathLive, toLatex, fromAscii });

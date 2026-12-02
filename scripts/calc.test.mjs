@@ -68,6 +68,19 @@ test('solves proportions and one-unknown equations', () => {
   assert.match(one('mean = 3').error, /already a word/);
 });
 
+test('shows the worked steps for whole-coefficient linear equations', () => {
+  const steps = (line) => (one(line).steps || []).map((s) => s.expr);
+  assert.deepEqual(steps('2(x - 9) = 3(x - 5)'), ['2x − 18 = 3x − 15', '−x − 18 = −15', '−x = 3', 'x = −3']);
+  assert.deepEqual(steps('6x - 13 = 4x + 11'), ['6x − 13 = 4x + 11', '2x − 13 = 11', '2x = 24', 'x = 12']);
+  assert.deepEqual(steps('2x + 3 = 15'), ['2x + 3 = 15', '2x = 12', 'x = 6']);
+  assert.deepEqual(steps('x + 3 = 5'), ['x + 3 = 5', 'x = 2']); // one-sided move, no divide line
+  assert.equal(one('18/45 = x/360').steps, undefined); // proportion: fractional x-coefficient, no work shown
+  assert.equal(one('45/18 = 360/x').steps, undefined); // reciprocal: not linear in x
+  assert.equal(one('x = 5').steps, undefined); // nothing to work
+  const note = one('6x - 13 = 4x + 11').steps.map((s) => s.note);
+  assert.deepEqual(note, ['', 'subtract 4x on both sides', 'add 13 on both sides', 'divide both sides by 2']);
+});
+
 test('each equation solves fresh, even after its letter was found above', () => {
   assert.deepEqual(evalLines('18/45 = x/360\n45/18 = 360/x\n2x + 3 = 15\nx + 1').map((v) => v.text), ['x = 144', 'x = 144', 'x = 6', '7']);
   assert.match(evalLines('a = 2\nb = 3\na/b = 4/6')[2].error, /nothing to solve for/);

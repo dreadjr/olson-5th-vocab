@@ -295,6 +295,9 @@ a.lesson-chip:hover{color:var(--accent);border-color:var(--accent)}
   .focus-bar button:focus-visible{outline:3px solid var(--key);outline-offset:2px}
 }
 /* Calculator (math/calc.js) */
+.calc-btn{font:700 14px/1 var(--display);color:var(--paper);background:var(--accent);border:0;border-radius:4px;padding:9px 14px;cursor:pointer}
+.calc-btn:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+.calc-mount{margin:14px 2px 0}
 .toolbar .calc-btn{background:none;color:var(--accent);border:1.5px solid var(--accent)}
 .toolbar .calc-btn[aria-expanded="true"]{background:var(--accent);color:var(--paper)}
 .calc{position:fixed;z-index:7;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:1px solid var(--rule);box-shadow:0 6px 24px rgba(0,0,0,.18);
@@ -339,6 +342,13 @@ a.lesson-chip:hover{color:var(--accent);border-color:var(--accent)}
 .calc-val .f{font-size:13px;line-height:1.1;margin:0 1px}
 .calc-val .f>span:first-child{border-bottom-width:1.5px}
 .calc-hint{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.calc-work-btn{flex-basis:100%;align-self:flex-start;margin:2px 0 0;padding:0;border:0;background:none;color:var(--accent);font:600 12px var(--display);cursor:pointer;text-align:left}
+.calc-work-btn:hover{text-decoration:underline}
+.calc-work-btn:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+.calc-work{flex-basis:100%;margin:4px 0 8px;padding:0 0 0 18px;list-style:decimal;color:var(--ink);font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+.calc-work li{margin-bottom:4px;white-space:nowrap}
+.calc-work .f{font-size:11px}
+.calc-work-note{display:block;color:var(--muted);font:12px/1.3 var(--display);white-space:normal}
 .calc-foot{padding:8px 12px;border-top:1px solid var(--rule);font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);white-space:pre-wrap}
 .calc-close:focus-visible,.calc-val:focus-visible{outline:3px solid var(--key);outline-offset:2px}
 @media screen and (min-width:1180px){
